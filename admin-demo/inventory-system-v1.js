@@ -121,11 +121,12 @@ function record(event){
  event.preventDefault();
  const d=api.getData(),f=event.currentTarget,id=f.elements.productId.value,type=f.elements.type.value;
  const p=d.products.find(row=>row.id===id);if(!p){alert('Selecciona un producto.');return}
+ if(type==='entrada'){alert('Las compras y reposiciones se registran en Almacén → Ingreso de mercadería.');return}
  const quantity=Number(f.elements.quantity.value),reason=f.elements.reason.value.trim(),reference=f.elements.reference.value.trim();
  if(!validInt(quantity)||(type!=='ajuste'&&quantity===0)){alert('Ingresa una cantidad válida de unidades.');return}
  if(!reason){alert('Indica el motivo del movimiento.');return}
  const prev=balanceFor(d,id);
- const delta=type==='entrada'?quantity:type==='salida'?-quantity:type==='ajuste'?quantity-prev:NaN;
+ const delta=type==='salida'?-quantity:type==='ajuste'?quantity-prev:NaN;
  if(!Number.isSafeInteger(delta)||prev+delta<0||prev+delta>1000000){alert('No hay unidades suficientes o se excedió el límite de registro.');return}
  if(delta===0){alert('El conteo coincide con el saldo actual; no hay movimiento que registrar.');return}
  const after=prev+delta;
