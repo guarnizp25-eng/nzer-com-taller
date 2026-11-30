@@ -36,12 +36,16 @@ form.addEventListener('reset',()=>setTimeout(()=>{refreshSKU();message.textConte
 form.addEventListener('submit',e=>{
  e.preventDefault();if(busy)return;busy=true;
  try{
-  const d=api.getData(),name=form.elements.name.value.trim(),cost=Number(form.elements.cost.value),price=Number(form.elements.price.value),generated=window.NZER_SKU.next(d.products,form.elements.category.value),sku=generated.sku,src=image.value.trim();
+  const d=api.getData(),name=form.elements.name.value.trim(),cost=Number(form.elements.cost.value),price=Number(form.elements.price.value),generated=window.NZER_SKU.next(d.products,form.elements.category.value),sku=generated.sku,src=image.value.trim(),quantity=Number(form.elements.quantity.value);
   if(!name||!Number.isFinite(cost)||cost<0||!Number.isFinite(price)||price<0)throw Error('Revisa el nombre y los importes.');
+  if(!Number.isSafeInteger(quantity)||quantity<0||quantity>1000000)throw Error('La cantidad debe ser un número entero entre 0 y 1 000 000.');
   if(src&&!src.startsWith('data:image/webp;base64,')&&!/^https:\/\//i.test(src))throw Error('La URL debe comenzar por https://.');
-  const p={id:'nzer-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,sku,category:form.elements.category.value,cost,price,stock:0,status:form.elements.status.value,image:src,description:form.elements.description.value.trim()};
+  const p={id:'nzer-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,sku,category:form.elements.category.value,cost,price,stock:quantity,status:form.elements.status.value,image:src,description:form.elements.description.value.trim()};
   if(d.products.some(x=>String(x.sku).toUpperCase()===sku.toUpperCase()))throw Error('Código duplicado. Intenta nuevamente.');
-  d.products.push(p);api.save();
+  d.products.push(p);
+  if(!Array.isArray(d.inventoryMovements))d.inventoryMovements=[];
+  if(quantity>0)d.inventoryMovements.push({id:'opening-'+p.id,at:new Date().toISOString(),productId:p.id,sku:p.sku,name:p.name,type:'apertura',delta:quantity,stockAfter:quantity,reason:'Cantidad inicial al registrar producto',reference:'REGISTRO-NZER'});
+  api.save();
   if(!api.getData().products.some(x=>x.id===p.id))throw Error('No se pudo confirmar el guardado local.');
   window.NZER_SKU.commit(generated.sequence);
   form.reset();refreshSKU();preview();message.textContent='Producto '+sku+' guardado.';
