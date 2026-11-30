@@ -5,6 +5,7 @@ on:
       - 'admin-demo/index.html'
       - 'admin-demo/admin-dashboard-v4*.js'
       - 'admin-demo/admin-dashboard-v4.css'
+      - 'admin-demo/admin-v2.js'
       - 'tests/admin-dashboard-v4.test.cjs'
       - '.github/workflows/admin-dashboard-v4.yml'
   workflow_dispatch:
@@ -24,5 +25,6 @@ jobs:
         run: |
           node --check admin-demo/admin-dashboard-v4-core.js
           node --check admin-demo/admin-dashboard-v4.js
+          node --check admin-demo/admin-v2.js
       - name: Whitespace validation
         run: git diff --check
