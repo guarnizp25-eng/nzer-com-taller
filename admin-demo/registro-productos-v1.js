@@ -5,7 +5,7 @@ const api=window.NZER_ADMIN_MOCK,form=document.querySelector('#nzaRegisterForm')
 const $=s=>document.querySelector(s);
 const image=form.elements.image, file=$('#nzaRegisterFile'), drop=$('#nzaRegisterDrop'),message=$('#nzaRegisterMessage');
 let busy=false;
-function nextSKU(){const used=new Set(api.getData().products.map(p=>String(p.sku||'').toUpperCase()));let n=1;while(used.has('NZ-PRO-'+String(n).padStart(6,'0')))n++;return 'NZ-PRO-'+String(n).padStart(6,'0');}
+function nextSKU(){return window.NZER_SKU.next(api.getData().products,form.elements.category.value).sku;}
 function refreshSKU(){form.elements.sku.value=nextSKU();}
 function preview(){
  $('#nzaRegisterName').textContent=form.elements.name.value.trim()||'Nuevo producto';
@@ -31,16 +31,19 @@ file.addEventListener('change',()=>processFile(file.files?.[0]));
 ['dragleave','drop'].forEach(event=>drop.addEventListener(event,e=>{e.preventDefault();drop.classList.remove('dragging')}));
 drop.addEventListener('drop',e=>processFile([...e.dataTransfer.files].find(f=>f.type.startsWith('image/'))));
 form.addEventListener('input',preview);
+form.elements.category.addEventListener('change',()=>{refreshSKU();preview();});
 form.addEventListener('reset',()=>setTimeout(()=>{refreshSKU();message.textContent='';preview()},0));
 form.addEventListener('submit',e=>{
  e.preventDefault();if(busy)return;busy=true;
  try{
-  const d=api.getData(),name=form.elements.name.value.trim(),cost=Number(form.elements.cost.value),price=Number(form.elements.price.value),sku=nextSKU(),src=image.value.trim();
+  const d=api.getData(),name=form.elements.name.value.trim(),cost=Number(form.elements.cost.value),price=Number(form.elements.price.value),generated=window.NZER_SKU.next(d.products,form.elements.category.value),sku=generated.sku,src=image.value.trim();
   if(!name||!Number.isFinite(cost)||cost<0||!Number.isFinite(price)||price<0)throw Error('Revisa el nombre y los importes.');
   if(src&&!src.startsWith('data:image/webp;base64,')&&!/^https:\/\//i.test(src))throw Error('La URL debe comenzar por https://.');
   const p={id:'nzer-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,sku,category:form.elements.category.value,cost,price,stock:0,status:form.elements.status.value,image:src,description:form.elements.description.value.trim()};
+  if(d.products.some(x=>String(x.sku).toUpperCase()===sku.toUpperCase()))throw Error('Código duplicado. Intenta nuevamente.');
   d.products.push(p);api.save();
   if(!api.getData().products.some(x=>x.id===p.id))throw Error('No se pudo confirmar el guardado local.');
+  window.NZER_SKU.commit(generated.sequence);
   form.reset();refreshSKU();preview();message.textContent='Producto '+sku+' guardado.';
  }catch(err){message.textContent=err.message||'No se pudo guardar el producto.';}finally{busy=false;}
 });
