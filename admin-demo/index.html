@@ -7,7 +7,7 @@
 @media(max-width:700px){.app{display:block}.sidebar{position:static;height:auto;min-height:0;padding:12px 15px}.brand{border:0;padding:5px 0 8px;font-size:21px}.brand small,.sidefoot{display:none}.menu{display:flex;overflow-x:auto;margin:0;gap:5px;padding-bottom:3px}.menu button{font-size:12px;padding:10px;white-space:nowrap}.topbar{height:52px;padding:0 15px}.content{padding:18px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:25px}h1{font-size:26px}.tiles{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid label.full{grid-column:auto}.topright span:last-child{display:none}.panel{padding:14px}}
 </style><link rel="stylesheet" href="registro-productos-v1.css?v=1"><link rel="stylesheet" href="admin-v2.css?v=2"><link rel="stylesheet" href="preview-v1.css?v=4"><link rel="stylesheet" href="admin-work-v3.css?v=2"><link rel="stylesheet" href="dashboard-catalog-v1.css?v=1"><link rel="stylesheet" href="inventory-system-v1.css?v=1"><link rel="stylesheet" href="campaigns-v1.css?v=5"><script src="../assets/catalog-v1.js?v=1"></script></head><body><div class="app">
 <aside class="sidebar"><div class="brand">NZER <span>ADMIN</span><small>Gestión comercial</small></div><nav class="menu" aria-label="Administración">
-<button data-section="inicio">Inicio</button><button data-section="productos" class="active">Productos</button><button data-section="registro-productos">＋ Registrar producto</button><button data-section="inventario">Inventario</button><button data-section="promociones">Promociones</button><button data-section="pedidos">Pedidos</button><button data-section="vista-previa">Vista previa</button><button data-section="publicar">Publicar en tienda</button>
+<button data-section="inicio">Inicio</button><button data-section="productos" class="active">Productos</button><button data-section="registro-productos">＋ Registrar producto</button><button data-section="inventario">Inventario</button><button data-section="ingreso-mercaderia">Ingreso de mercadería</button><button data-section="promociones">Promociones</button><button data-section="pedidos">Pedidos</button><button data-section="vista-previa">Vista previa</button><button data-section="publicar">Publicar en tienda</button>
 </nav><div class="sidefoot">NZER STORE · Administración</div></aside>
 <div class="workspace"><header class="topbar"><div class="crumb">NZER STORE / <span id="crumb">Productos</span></div><div class="topright"><div class="avatar">A</div><span>Administrador</span></div></header><main class="content">
 <section id="view-inicio" class="view hidden">
@@ -55,7 +55,7 @@
 <label>Precio de venta (S/) *<input class="field" name="price" type="number" min="0" step="0.01" required></label>
 <label>Estado<select class="field" name="status"><option value="Borrador">Borrador</option><option value="Preparado">Preparado para revisión</option></select></label>
 <label>Cantidad inicial (unidades) *<input class="field" name="quantity" type="number" min="0" max="1000000" step="1" value="0" required></label>
-<label class="full">Descripción<textarea class="field" name="description" placeholder="Material, edad sugerida, características y beneficios"></textarea></label>
+<label>Stock mínimo<input class="field" name="minStock" type="number" min="0" max="1000000" step="1" value="3"></label><label class="full">Descripción<textarea class="field" name="description" placeholder="Material, edad sugerida, características y beneficios"></textarea></label>
 </div><div class="separator"></div><h2>Fotografía del producto</h2>
 <div class="nza-upload-area" id="nzaRegisterDrop"><strong>Agregar fotografía</strong><span>JPG, PNG o WEBP</span><input class="field" id="nzaRegisterFile" type="file" accept="image/jpeg,image/png,image/webp"><small>Máximo 8 MB</small></div>
 <label class="single-label" style="margin-top:13px">URL alternativa (opcional)<input class="field" name="image" type="text" placeholder="https://..."></label>
@@ -101,6 +101,26 @@
   <div class="panel-heading"><div><h2>Historial de movimientos</h2><p>Registro cronológico sin edición directa; los errores se corrigen con un nuevo ajuste documentado.</p></div></div>
   <div class="tablewrap"><table><thead><tr><th>Fecha y hora</th><th>Producto</th><th>Tipo</th><th>Variación</th><th>Saldo final</th><th>Motivo / referencia</th></tr></thead><tbody id="nzaInventoryHistoryRows"></tbody></table></div>
 </div>
+</section>
+<section id="view-ingreso-mercaderia" class="view hidden">
+<div class="titleline"><div><span class="eyebrow">NZER STORE · Compras</span><h1>Ingreso de mercadería</h1><p>Registra compras y reposiciones sin duplicar productos ni códigos SKU.</p></div><button type="button" class="btn secondary" data-go="inventario">Ver inventario</button></div>
+<div class="nza-register-layout"><form id="nzaPurchaseForm" class="panel" autocomplete="off">
+<h2>Datos de recepción</h2><div class="form-grid">
+<label>Proveedor *<input class="field" name="supplier" required maxlength="120" placeholder="Nombre o razón social"></label>
+<label>Fecha de ingreso *<input class="field" name="date" type="date" required></label>
+<label>Tipo de comprobante<select class="field" name="documentType"><option value="Factura">Factura</option><option value="Boleta">Boleta</option><option value="Guía">Guía de remisión</option><option value="Sin comprobante">Sin comprobante</option></select></label>
+<label>Número de comprobante<input class="field" name="documentNumber" maxlength="70" placeholder="Ej. F001-000123"></label>
+<label>Almacén / ubicación<input class="field" name="location" maxlength="100" placeholder="Ej. Principal · Estante A2"></label>
+<label>Observaciones<input class="field" name="notes" maxlength="180" placeholder="Opcional"></label></div>
+<div class="separator"></div><h2>Agregar productos a la compra</h2>
+<div class="form-grid"><label class="full">Producto existente *<select class="field" id="nzaPurchaseProduct"></select></label>
+<label>Cantidad *<input class="field" id="nzaPurchaseQuantity" type="number" min="1" max="1000000" step="1" value="1"></label>
+<label>Costo unitario (S/) *<input class="field" id="nzaPurchaseCost" type="number" min="0" step="0.01" value="0"></label></div>
+<div style="margin:14px 0"><button class="btn secondary" id="nzaPurchaseAdd" type="button">+ Agregar a la compra</button></div>
+<div class="tablewrap"><table><thead><tr><th>Producto / SKU</th><th>Cant.</th><th>Costo unit.</th><th>Subtotal</th><th></th></tr></thead><tbody id="nzaPurchaseLines"></tbody></table></div>
+<div class="nza-register-actions"><button class="btn ghost" type="reset">Limpiar</button><button class="btn" type="submit">Confirmar ingreso</button></div><p id="nzaPurchaseMessage" class="muted" role="status"></p></form>
+<aside class="panel nza-register-aside"><h2>Resumen de compra</h2><div class="stats"><div class="stat"><span>Productos distintos</span><strong id="nzaPurchaseKinds">0</strong></div><div class="stat"><span>Unidades</span><strong id="nzaPurchaseUnits">0</strong></div></div><h2 style="margin-top:18px">Total de mercadería</h2><strong id="nzaPurchaseTotal" style="font-size:32px;color:#e46b14">S/ 0.00</strong><p class="muted">Cada compra queda registrada con proveedor, fecha, comprobante, costos y movimientos de inventario.</p></aside></div>
+<div class="panel" style="margin-top:18px"><h2>Historial de ingresos</h2><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Proveedor</th><th>Comprobante</th><th>Productos</th><th>Unidades</th><th>Total</th></tr></thead><tbody id="nzaPurchaseHistory"></tbody></table></div></div>
 </section>
 <section id="view-promociones" class="view hidden">
 <div class="titleline"><div><span class="eyebrow">Gestión comercial</span><h1>Campañas y precios promocionales</h1><p>El precio regular no cambia. Prepara campañas, revisa márgenes y visualiza el descuento antes de publicar.</p></div><button class="btn secondary" type="button" id="nzaPromoGoPreview">Vista previa de tienda</button></div>
@@ -202,4 +222,4 @@ $('#productRows').onclick=e=>{const edit=e.target.closest('[data-edit]'),del=e.t
 $('#inventoryRows').onclick=e=>{const b=e.target.closest('[data-stock]');if(b&&window.NZER_INVENTORY?.select)window.NZER_INVENTORY.select(b.dataset.stock)};
 window.NZER_ADMIN_MOCK={getData:()=>data,save,render,nav,openProduct};render();nav('productos');
 })();
-</script><script src="photo-upload-v1.js?v=1"></script><script src="registro-productos-v1.js?v=3"></script><script src="admin-v2.js?v=4"></script><script src="preview-v1.js?v=7"></script><script src="catalog-tools-v1.js?v=4"></script><script src="dashboard-catalog-v1.js?v=2"></script><script src="inventory-system-v1.js?v=2"></script><script src="campaigns-v1.js?v=7"></script></body></html>
+</script><script src="photo-upload-v1.js?v=1"></script><script src="registro-productos-v1.js?v=4"></script><script src="admin-v2.js?v=4"></script><script src="preview-v1.js?v=7"></script><script src="catalog-tools-v1.js?v=4"></script><script src="dashboard-catalog-v1.js?v=2"></script><script src="inventory-system-v1.js?v=2"></script><script src="ingreso-mercaderia-v1.js?v=1"></script><script src="campaigns-v1.js?v=7"></script></body></html>
