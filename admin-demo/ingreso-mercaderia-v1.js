@@ -6,7 +6,7 @@ const $=s=>document.querySelector(s),money=n=>'S/ '+Number(n).toFixed(2);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lines=[],busy=false;
 const validQty=n=>Number.isSafeInteger(n)&&n>0&&n<=1000000;
-const validCost=n=>Number.isFinite(n)&&n>=0&&n<=10000000&&Math.round(n*100)===n*100;
+const validCost=n=>Number.isFinite(n)&&n>=0&&n<=10000000&&Math.abs(Math.round(n*100)-n*100)<0.000001;
 function renderProducts(){
  const d=api.getData(),sel=$('#nzaPurchaseProduct'),prior=sel.value;
  sel.innerHTML=d.products.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.sku)+' · '+esc(p.name)+'</option>').join('');
@@ -62,7 +62,7 @@ form.addEventListener('submit',e=>{
   }
   api.save();
   if(!api.getData().merchandiseReceipts?.some(x=>x.id===id))throw Error('No se pudo verificar el guardado.');
-  lines=[];form.reset();form.elements.date.value=new Date().toLocaleDateString('en-CA',{timeZone:'America/Lima'});renderProducts();render();
+  lines=[];form.reset();form.elements.date.value=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());renderProducts();render();
   window.NZER_INVENTORY?.render();$('#nzaPurchaseMessage').textContent='Ingreso '+id+' registrado. Inventario actualizado.';
  }catch(err){$('#nzaPurchaseMessage').textContent=err.message||'No se pudo registrar.';}finally{busy=false}
 });
