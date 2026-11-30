@@ -81,3 +81,15 @@ body:has(.nza4-dashboard:not(.hidden)),body:has(#view-productos){background:#f7f
 @media(max-width:710px){.nza4-heading-actions{justify-content:flex-start}.nza4-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.nza4-main .panel,.nza4-lower .panel{padding:13px!important}.nza4-dashboard .nza4-heading .btn{font-size:12px}}
 @media(max-width:450px){.nza4-heading h1{font-size:27px}.nza4-kpis{gap:7px}.nza4-kpi{padding:13px;min-height:100px}.nza4-kpi strong{font-size:27px}.nza4-review-row{grid-template-columns:minmax(0,1fr) auto}.nza4-review-issue{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){.nza4-modules button{transform:none!important}}
+
+/* Editor Productos: cálculo instantáneo, no margen comercial certificado. */
+#view-productos .nza4-margin{
+ border:1px solid #d7e5db;background:#f2f8f2;color:#26583b;font-size:12px;
+ padding:9px 11px;border-radius:8px;line-height:1.45;
+}
+#view-productos .nza4-margin[data-margin-status="unknown"]{
+ background:#fff9ed;border-color:#f2dfc2;color:#916735;
+}
+#view-productos .nza4-margin[data-margin-status="negative"]{
+ background:#fff0ec;border-color:#f6c9bd;color:#a73721;
+}
