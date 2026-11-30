@@ -38,20 +38,37 @@ function fillEditor(p){
  const form=$('#nzaQuickEdit'),preview=$('#nzaPreviewImage');if(!form)return;
  if(!p){selected=null;form.reset();form.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=true);preview.textContent='📦';return}
  selected=p.id;form.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=false);
- for(const k of ['name','sku','category','price','stock','status','image','description'])if(form.elements[k])form.elements[k].value=p[k]??'';
+ for(const k of ['name','sku','category','cost','price','stock','status','image','description'])if(form.elements[k])form.elements[k].value=p[k]??'';
  if(form.elements.stock){form.elements.stock.readOnly=true;form.elements.stock.title='El stock se controla en Inventario → Registrar movimiento';}
  preview.innerHTML=p.image?'<img src="'+esc(p.image)+'" alt="Vista previa del producto" referrerpolicy="no-referrer">':sym(p);
  $('#nzaEditorHint').textContent='Producto de prueba · '+p.sku+' · sin publicación real.';
+ actualizarMargenReferencial_();
+}
+function actualizarMargenReferencial_(){
+ const box=$('#nza4ProductMargin');if(!box||!f)return;
+ const price=Number(f.elements.price&&f.elements.price.value),
+  cost=Number(f.elements.cost&&f.elements.cost.value);
+ if(!Number.isFinite(price)||price<=0||!Number.isFinite(cost)||cost<=0){
+  box.textContent='Margen referencial: registra un costo de prueba positivo. No uses costos reales en este panel público.';
+  box.dataset.marginStatus='unknown';return;
+ }
+ const amount=Math.round((price-cost)*100)/100;
+ const percent=Math.round((amount/price)*10000)/100;
+ box.textContent='Margen bruto simulado: '+money(amount)+' ('+percent.toFixed(1)+'%). No incluye gastos operativos ni impuestos.';
+ box.dataset.marginStatus=amount<0?'negative':'calculated';
 }
 window.NZER_ADMIN_MOCK_EDITOR=fillEditor;
 const f=$('#nzaQuickEdit');
 f?.addEventListener('submit',e=>{
  e.preventDefault();const d=api.getData(),p=d.products.find(x=>x.id===selected);if(!p)return;const elems=f.elements;
- const price=Number(elems.price.value);
- if(!Number.isFinite(price)||price<0){alert('Revisa el precio.');return}
- p.name=elems.name.value.trim();p.category=elems.category.value;p.price=price;p.status=elems.status.value;p.image=elems.image.value.trim();p.description=elems.description.value.trim();if(!p.name){alert('Debes indicar el nombre.');return}
+ const price=Number(elems.price.value),cost=Number(elems.cost.value);
+ if(!Number.isFinite(price)||price<0||!Number.isFinite(cost)||cost<0){
+  alert('Revisa el precio y el costo estimado de prueba.');return;
+ }
+ p.name=elems.name.value.trim();p.category=elems.category.value;p.price=price;p.cost=cost;p.status=elems.status.value;p.image=elems.image.value.trim();p.description=elems.description.value.trim();if(!p.name){alert('Debes indicar el nombre.');return}
  api.save();$('#nzaEditorHint').textContent='Cambios guardados solo en este navegador.';
 });
+f?.addEventListener('input',e=>{if(e.target.name==='cost'||e.target.name==='price')actualizarMargenReferencial_();});
 $('#nzaDuplicate')?.addEventListener('click',()=>{
  const d=api.getData(),p=d.products.find(x=>x.id===selected);if(!p)return;
  const base=p.sku+'-COPIA',sku=base+'-'+String(Date.now()).slice(-5);
