@@ -178,13 +178,28 @@ $('#productRows').innerHTML=filtered.length?filtered.map(p=>'<tr><td><div class=
 if(window.NZER_INVENTORY?.render)window.NZER_INVENTORY.render();
 
 }
-function nextSKU(){const used=new Set(data.products.map(p=>String(p.sku||'').toUpperCase()));let n=1;while(used.has('NZ-PRO-'+String(n).padStart(6,'0')))n++;return 'NZ-PRO-'+String(n).padStart(6,'0')}
-function openProduct(p){if(p&&window.NZER_ADMIN_MOCK_EDITOR){window.NZER_ADMIN_MOCK_EDITOR(p);return}editId=p?.id||null;$('#dialogTitle').textContent=editId?'Editar producto':'Nuevo producto';const f=$('#productForm');f.reset();if(!p)f.elements.sku.value=nextSKU();for(const key of ['name','sku','category','status','cost','price','stock','image','description'])if(p)f.elements[key].value=p[key]??'';$('#productDialog').showModal();}
+window.NZER_SKU={
+ next(products,category){
+  const categories={'Construcción':'C','Regalos':'R','Juguetes NZER Kids':'J','Carros':'A','Madera didáctica':'M','Educativos':'E'};
+  const letter=categories[category]||'X';
+  const date=new Date(),stamp=String(date.getFullYear()).slice(-2)+String(date.getMonth()+1).padStart(2,'0')+String(date.getDate()).padStart(2,'0');
+  const used=new Set(products.map(p=>String(p.sku||'').toUpperCase()));
+  const existing=products.map(p=>String(p.sku||'').match(/^NZ-[A-Z]-(?:\\d{6})-(\\d+)$/i)).filter(Boolean).map(m=>Number(m[1]));
+  let last=0;try{last=Number(localStorage.getItem('nzer_sku_last_sequence_v1'))||0}catch(e){}
+  let n=Math.max(last,...existing,0)+1;
+  let sku='NZ-'+letter+'-'+stamp+'-'+String(n).padStart(3,'0');
+  while(used.has(sku)){n++;sku='NZ-'+letter+'-'+stamp+'-'+String(n).padStart(3,'0')}
+  return {sku,sequence:n};
+ },
+ commit(sequence){try{localStorage.setItem('nzer_sku_last_sequence_v1',String(Math.max(Number(localStorage.getItem('nzer_sku_last_sequence_v1'))||0,sequence)))}catch(e){}}
+};
+function nextSKU(category){return window.NZER_SKU.next(data.products,category||document.querySelector('#productForm')?.elements.category.value).sku}
+function openProduct(p){if(p&&window.NZER_ADMIN_MOCK_EDITOR){window.NZER_ADMIN_MOCK_EDITOR(p);return}editId=p?.id||null;$('#dialogTitle').textContent=editId?'Editar producto':'Nuevo producto';const f=$('#productForm');f.reset();if(!p)f.elements.sku.value=nextSKU(f.elements.category.value);for(const key of ['name','sku','category','status','cost','price','stock','image','description'])if(p)f.elements[key].value=p[key]??'';if(!p)f.elements.category.addEventListener('change',()=>{f.elements.sku.value=nextSKU(f.elements.category.value)},{once:true});$('#productDialog').showModal();}
 $('#newProduct').onclick=()=>openProduct();$('#closeDialog').onclick=$('#cancelDialog').onclick=()=>$('#productDialog').close();
-$('#productForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const p={id:editId||'p'+Date.now(),name:f.elements.name.value.trim(),sku:f.elements.sku.value.trim(),category:f.elements.category.value,status:f.elements.status.value,cost:Number(f.elements.cost.value),price:Number(f.elements.price.value),stock:editId?(data.products.find(x=>x.id===editId)?.stock||0):0,image:f.elements.image.value.trim(),description:f.elements.description.value.trim()};if(!p.name||!p.sku||p.cost<0||p.price<0||!Number.isInteger(p.stock)||p.stock<0)return;if(data.products.some(x=>x.sku.toLowerCase()===p.sku.toLowerCase()&&x.id!==p.id)){alert('El código SKU ya existe.');return}if(editId)data.products=data.products.map(x=>x.id===editId?p:x);else data.products.push(p);save();$('#productDialog').close();});
+$('#productForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const p={id:editId||'p'+Date.now(),name:f.elements.name.value.trim(),sku:f.elements.sku.value.trim(),category:f.elements.category.value,status:f.elements.status.value,cost:Number(f.elements.cost.value),price:Number(f.elements.price.value),stock:editId?(data.products.find(x=>x.id===editId)?.stock||0):0,image:f.elements.image.value.trim(),description:f.elements.description.value.trim()};if(!p.name||!p.sku||p.cost<0||p.price<0||!Number.isInteger(p.stock)||p.stock<0)return;if(data.products.some(x=>x.sku.toLowerCase()===p.sku.toLowerCase()&&x.id!==p.id)){alert('El código SKU ya existe.');return}if(editId)data.products=data.products.map(x=>x.id===editId?p:x);else {const generated=window.NZER_SKU.next(data.products,p.category);p.sku=generated.sku;data.products.push(p);window.NZER_SKU.commit(generated.sequence)}save();$('#productDialog').close();});
 $('#productSearch').oninput=$('#categoryFilter').onchange=render;
 $('#productRows').onclick=e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit){const p=data.products.find(p=>p.id===edit.dataset.edit);if(p)openProduct(p)}if(del&&confirm('¿Eliminar este producto de prueba?')){data.products=data.products.filter(p=>p.id!==del.dataset.delete);save()}};
 $('#inventoryRows').onclick=e=>{const b=e.target.closest('[data-stock]');if(b&&window.NZER_INVENTORY?.select)window.NZER_INVENTORY.select(b.dataset.stock)};
 window.NZER_ADMIN_MOCK={getData:()=>data,save,render,nav,openProduct};render();nav('productos');
 })();
-</script><script src="photo-upload-v1.js?v=1"></script><script src="registro-productos-v1.js?v=1"></script><script src="admin-v2.js?v=4"></script><script src="preview-v1.js?v=7"></script><script src="catalog-tools-v1.js?v=4"></script><script src="dashboard-catalog-v1.js?v=2"></script><script src="inventory-system-v1.js?v=2"></script><script src="campaigns-v1.js?v=7"></script></body></html>
+</script><script src="photo-upload-v1.js?v=1"></script><script src="registro-productos-v1.js?v=2"></script><script src="admin-v2.js?v=4"></script><script src="preview-v1.js?v=7"></script><script src="catalog-tools-v1.js?v=4"></script><script src="dashboard-catalog-v1.js?v=2"></script><script src="inventory-system-v1.js?v=2"></script><script src="campaigns-v1.js?v=7"></script></body></html>
