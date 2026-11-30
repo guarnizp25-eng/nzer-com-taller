@@ -6,11 +6,12 @@
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.panels,.split{grid-template-columns:1fr}.content{padding:23px}.sidebar{width:220px}.app{grid-template-columns:220px minmax(0,1fr)}}
 @media(max-width:700px){.app{display:block}.sidebar{position:static;height:auto;min-height:0;padding:12px 15px}.brand{border:0;padding:5px 0 8px;font-size:21px}.brand small,.sidefoot{display:none}.menu{display:flex;overflow-x:auto;margin:0;gap:5px;padding-bottom:3px}.menu button{font-size:12px;padding:10px;white-space:nowrap}.topbar{height:52px;padding:0 15px}.content{padding:18px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:25px}h1{font-size:26px}.tiles{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid label.full{grid-column:auto}.topright span:last-child{display:none}.panel{padding:14px}}
 .nza-menu-group{display:grid;gap:3px}.menu .nza-menu-toggle{width:100%;justify-content:space-between;font-size:15px}.nza-menu-chevron{font-size:20px;transition:transform .2s}.nza-menu-toggle[aria-expanded="true"] .nza-menu-chevron{transform:rotate(180deg)}.nza-menu-children{display:grid;gap:3px;padding-left:13px;margin:0 0 4px 8px;border-left:2px solid #ffffff2b}.nza-menu-children[hidden]{display:none}.menu .nza-menu-children button{font-size:13px;padding:10px 12px;font-weight:750}.menu .nza-menu-toggle[aria-expanded="true"]{background:#ffffff12}
+.nza-warehouse-tabs{display:flex;gap:10px;margin:12px 0 18px}.nza-warehouse-panel[hidden]{display:none}.nza-warehouse-tab{min-width:175px}
 </style><link rel="stylesheet" href="registro-productos-v1.css?v=1"><link rel="stylesheet" href="admin-v2.css?v=2"><link rel="stylesheet" href="preview-v1.css?v=4"><link rel="stylesheet" href="admin-work-v3.css?v=2"><link rel="stylesheet" href="dashboard-catalog-v1.css?v=1"><link rel="stylesheet" href="inventory-system-v1.css?v=1"><link rel="stylesheet" href="campaigns-v1.css?v=5"><script src="../assets/catalog-v1.js?v=1"></script></head><body><div class="app">
 <aside class="sidebar"><div class="brand">NZER <span>ADMIN</span><small>Gestión comercial</small></div><nav class="menu" aria-label="Administración">
 <button data-section="inicio">Inicio</button>
-<div class="nza-menu-group"><button type="button" class="nza-menu-toggle" aria-expanded="true" aria-controls="nza-menu-catalogo">Catálogo <span class="nza-menu-chevron">⌄</span></button><div id="nza-menu-catalogo" class="nza-menu-children"><button data-section="productos" class="active">Productos</button><button data-section="registro-productos">Registrar producto</button></div></div>
-<div class="nza-menu-group"><button type="button" class="nza-menu-toggle" aria-expanded="false" aria-controls="nza-menu-almacen">Almacén <span class="nza-menu-chevron">⌄</span></button><div id="nza-menu-almacen" class="nza-menu-children" hidden><button data-section="inventario">Inventario</button><button data-section="ingreso-mercaderia">Ingreso de mercadería</button></div></div>
+<div class="nza-menu-group"><button type="button" class="nza-menu-toggle" aria-expanded="true" aria-controls="nza-menu-catalogo">Catálogo <span class="nza-menu-chevron">⌄</span></button><div id="nza-menu-catalogo" class="nza-menu-children"><button data-section="productos" class="active">Productos</button></div></div>
+<div class="nza-menu-group"><button type="button" class="nza-menu-toggle" aria-expanded="false" aria-controls="nza-menu-almacen">Almacén <span class="nza-menu-chevron">⌄</span></button><div id="nza-menu-almacen" class="nza-menu-children" hidden><button data-section="inventario">Inventario</button><button data-section="ingreso-mercaderia">Registro de mercadería</button></div></div>
 <div class="nza-menu-group"><button type="button" class="nza-menu-toggle" aria-expanded="false" aria-controls="nza-menu-comercial">Comercial <span class="nza-menu-chevron">⌄</span></button><div id="nza-menu-comercial" class="nza-menu-children" hidden><button data-section="promociones">Promociones</button><button data-section="pedidos">Pedidos</button></div></div>
 <div class="nza-menu-group"><button type="button" class="nza-menu-toggle" aria-expanded="false" aria-controls="nza-menu-tienda">Tienda en línea <span class="nza-menu-chevron">⌄</span></button><div id="nza-menu-tienda" class="nza-menu-children" hidden><button data-section="vista-previa">Vista previa</button></div></div>
 </nav><div class="sidefoot">NZER STORE · Administración</div></aside>
@@ -47,26 +48,6 @@
   </div>
 </div>
 <div class="bzle-strip"><strong>Integración BZLE</strong><span>La conexión financiera sigue pendiente. Este tablero no muestra ingresos ni gastos bancarios.</span></div>
-</section>
-<section id="view-registro-productos" class="view hidden">
-<div class="titleline"><div><span class="eyebrow">NZER STORE · Catálogo</span><h1>Registro de productos</h1></div><button class="btn secondary" type="button" data-go="productos">← Ver catálogo</button></div>
-
-<div class="nza-register-layout"><form id="nzaRegisterForm" class="panel">
-<h2>Información del producto</h2><div class="form-grid">
-<label class="full">Nombre del producto *<input class="field" name="name" maxlength="90" required placeholder="Ej. Licuadora didáctica de madera"></label>
-<label>Código único automático<input class="field" name="sku" readonly aria-label="Código SKU generado automáticamente"></label>
-<label>Categoría *<select class="field" name="category" required><option>Construcción</option><option>Regalos</option><option>Juguetes NZER Kids</option><option>Carros</option><option>Madera didáctica</option><option>Otros</option></select></label>
-<label>Costo de compra (S/)<input class="field" name="cost" type="number" min="0" step="0.01" value="0" required></label>
-<label>Precio de venta (S/) *<input class="field" name="price" type="number" min="0" step="0.01" required></label>
-<label>Estado<select class="field" name="status"><option value="Borrador">Borrador</option><option value="Preparado">Preparado para revisión</option></select></label>
-<label>Cantidad inicial (unidades) *<input class="field" name="quantity" type="number" min="0" max="1000000" step="1" value="0" required></label>
-<label>Stock mínimo<input class="field" name="minStock" type="number" min="0" max="1000000" step="1" value="3"></label><label class="full">Descripción<textarea class="field" name="description" placeholder="Material, edad sugerida, características y beneficios"></textarea></label>
-</div><div class="separator"></div><h2>Fotografía del producto</h2>
-<div class="nza-upload-area" id="nzaRegisterDrop"><strong>Agregar fotografía</strong><span>JPG, PNG o WEBP</span><input class="field" id="nzaRegisterFile" type="file" accept="image/jpeg,image/png,image/webp"><small>Máximo 8 MB</small></div>
-<label class="single-label" style="margin-top:13px">URL alternativa (opcional)<input class="field" name="image" type="text" placeholder="https://..."></label>
-<div class="nza-register-actions"><button type="reset" class="btn ghost">Limpiar</button><button type="submit" class="btn">Guardar producto</button></div>
-<p class="muted" id="nzaRegisterMessage" role="status" style="margin-top:12px"></p></form>
-<aside class="panel nza-register-aside"><h2>Vista previa</h2><div class="nza-register-photo" id="nzaRegisterPreview">📦</div><strong id="nzaRegisterName">Nuevo producto</strong><p id="nzaRegisterCode">Código por asignar</p><div class="nza-register-price" id="nzaRegisterPrice">S/ 0.00</div></aside></div>
 </section>
 <section id="view-productos" class="view"><div class="titleline"><div><span class="eyebrow">Catálogo administrativo</span><h1>Gestión de productos</h1><p>Consulta y edita productos registrados. Para crear uno nuevo, utiliza Registrar producto.</p></div><button class="btn" id="newProduct">⊕ Nuevo producto</button></div><div class="stats" id="nzaProdStats"></div>
 <div class="toolbar product-filters"><input class="search" id="productSearch" placeholder="Buscar por nombre, SKU o descripción..." aria-label="Buscar productos"><select class="field" id="categoryFilter"><option value="">Todas las categorías</option><option>Construcción</option><option>Regalos</option><option>Juguetes NZER Kids</option><option>Carros</option><option>Madera didáctica</option><option>Otros</option></select><select class="field" id="nzaStatusFilter"><option value="">Todos los estados</option><option value="Preparado">Preparados</option><option value="Borrador">Borradores</option></select></div>
@@ -108,8 +89,26 @@
 </div>
 </section>
 <section id="view-ingreso-mercaderia" class="view hidden">
-<div class="titleline"><div><span class="eyebrow">NZER STORE · Compras</span><h1>Ingreso de mercadería</h1><p>Registra compras y reposiciones sin duplicar productos ni códigos SKU.</p></div><button type="button" class="btn secondary" data-go="inventario">Ver inventario</button></div>
-<div class="nza-register-layout"><form id="nzaPurchaseForm" class="panel" autocomplete="off">
+<div class="titleline"><div><span class="eyebrow">NZER STORE · Almacén</span><h1>Registro de mercadería</h1><p>Registra un producto nuevo o recibe unidades de productos existentes desde un solo lugar.</p></div><button type="button" class="btn secondary" data-go="inventario">Ver inventario</button></div>
+<div class="nza-warehouse-tabs" role="tablist" aria-label="Operación de mercadería"><button type="button" class="btn nza-warehouse-tab active" data-warehouse-tab="nuevo" role="tab" aria-selected="true">Producto nuevo</button><button type="button" class="btn secondary nza-warehouse-tab" data-warehouse-tab="recepcion" role="tab" aria-selected="false">Ingreso de existencias</button></div>
+<div id="nza-warehouse-nuevo" class="nza-warehouse-panel" role="tabpanel"><div class="nza-register-layout"><form id="nzaRegisterForm" class="panel">
+<h2>Información del producto</h2><div class="form-grid">
+<label class="full">Nombre del producto *<input class="field" name="name" maxlength="90" required placeholder="Ej. Licuadora didáctica de madera"></label>
+<label>Código único automático<input class="field" name="sku" readonly aria-label="Código SKU generado automáticamente"></label>
+<label>Categoría *<select class="field" name="category" required><option>Construcción</option><option>Regalos</option><option>Juguetes NZER Kids</option><option>Carros</option><option>Madera didáctica</option><option>Otros</option></select></label>
+<label>Costo de compra (S/)<input class="field" name="cost" type="number" min="0" step="0.01" value="0" required></label>
+<label>Precio de venta (S/) *<input class="field" name="price" type="number" min="0" step="0.01" required></label>
+<label>Estado<select class="field" name="status"><option value="Borrador">Borrador</option><option value="Preparado">Preparado para revisión</option></select></label>
+<label>Cantidad inicial (unidades) *<input class="field" name="quantity" type="number" min="0" max="1000000" step="1" value="0" required></label>
+<label>Stock mínimo<input class="field" name="minStock" type="number" min="0" max="1000000" step="1" value="3"></label><label class="full">Descripción<textarea class="field" name="description" placeholder="Material, edad sugerida, características y beneficios"></textarea></label>
+</div><div class="separator"></div><h2>Fotografía del producto</h2>
+<div class="nza-upload-area" id="nzaRegisterDrop"><strong>Agregar fotografía</strong><span>JPG, PNG o WEBP</span><input class="field" id="nzaRegisterFile" type="file" accept="image/jpeg,image/png,image/webp"><small>Máximo 8 MB</small></div>
+<label class="single-label" style="margin-top:13px">URL alternativa (opcional)<input class="field" name="image" type="text" placeholder="https://..."></label>
+<div class="nza-register-actions"><button type="reset" class="btn ghost">Limpiar</button><button type="submit" class="btn">Guardar producto</button></div>
+<p class="muted" id="nzaRegisterMessage" role="status" style="margin-top:12px"></p></form>
+<aside class="panel nza-register-aside"><h2>Vista previa</h2><div class="nza-register-photo" id="nzaRegisterPreview">📦</div><strong id="nzaRegisterName">Nuevo producto</strong><p id="nzaRegisterCode">Código por asignar</p><div class="nza-register-price" id="nzaRegisterPrice">S/ 0.00</div></aside></div>
+</div>
+<div id="nza-warehouse-recepcion" class="nza-warehouse-panel" role="tabpanel" hidden><div class="nza-register-layout"><form id="nzaPurchaseForm" class="panel" autocomplete="off">
 <h2>Datos de recepción</h2><div class="form-grid">
 <label>Proveedor *<input class="field" name="supplier" required maxlength="120" placeholder="Nombre o razón social"></label>
 <label>Fecha de ingreso *<input class="field" name="date" type="date" required></label>
@@ -126,6 +125,7 @@
 <div class="nza-register-actions"><button class="btn ghost" type="reset">Limpiar</button><button class="btn" type="submit">Confirmar ingreso</button></div><p id="nzaPurchaseMessage" class="muted" role="status"></p></form>
 <aside class="panel nza-register-aside"><h2>Resumen de compra</h2><div class="stats"><div class="stat"><span>Productos distintos</span><strong id="nzaPurchaseKinds">0</strong></div><div class="stat"><span>Unidades</span><strong id="nzaPurchaseUnits">0</strong></div></div><h2 style="margin-top:18px">Total de mercadería</h2><strong id="nzaPurchaseTotal" style="font-size:32px;color:#e46b14">S/ 0.00</strong><p class="muted">Cada compra queda registrada con proveedor, fecha, comprobante, costos y movimientos de inventario.</p></aside></div>
 <div class="panel" style="margin-top:18px"><h2>Historial de ingresos</h2><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Proveedor</th><th>Comprobante</th><th>Productos</th><th>Unidades</th><th>Total</th></tr></thead><tbody id="nzaPurchaseHistory"></tbody></table></div></div>
+</div>
 </section>
 <section id="view-promociones" class="view hidden">
 <div class="titleline"><div><span class="eyebrow">Gestión comercial</span><h1>Campañas y precios promocionales</h1><p>El precio regular no cambia. Prepara campañas, revisa márgenes y visualiza el descuento antes de publicar.</p></div><button class="btn secondary" type="button" id="nzaPromoGoPreview">Vista previa de tienda</button></div>
@@ -195,7 +195,7 @@ const KEY='nzer_admin_catalog_v2';
 const DEFAULT=(window.NZER_CATALOG_PRODUCTS||[]).map(p=>({id:'catalog-'+p.id,storeId:p.id,name:p.name,sku:p.sku,category:p.categoryLabel,cost:0,price:p.price,stock:0,status:'Preparado',image:p.image,description:p.desc}));
 function getData(){try{const v=JSON.parse(localStorage.getItem(KEY));return v&&Array.isArray(v.products)?v:{products:structuredClone(DEFAULT),promo:null}}catch(e){return {products:structuredClone(DEFAULT),promo:null}}}
 let data=getData(),editId=null;const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));const money=n=>'S/ '+Number(n||0).toFixed(2);function save(){if(window.NZER_INVENTORY?.reconcile)window.NZER_INVENTORY.reconcile(data);try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('No se pudo guardar esta prueba en el navegador.');return}render();window.dispatchEvent(new Event('nzer-admin-updated'))}
-function nav(section){const item=document.querySelector('.menu [data-section="'+section+'"]');if(item){const group=item.closest('.nza-menu-group');if(group)expandMenu(group)}$$('.view').forEach(x=>x.classList.toggle('hidden',x.id!=='view-'+section));$$('.menu button').forEach(x=>x.classList.toggle('active',x.dataset.section===section));$('#crumb').textContent=({inicio:'Inicio',productos:'Productos','registro-productos':'Registrar producto',inventario:'Inventario','ingreso-mercaderia':'Ingreso de mercadería',promociones:'Promociones',pedidos:'Pedidos','vista-previa':'Vista previa',publicar:'Publicar en tienda'})[section];window.scrollTo(0,0);render()}
+function nav(section){if(section==='registro-productos'){section='ingreso-mercaderia';window.nzaSetWarehouseTab?.('nuevo')}const item=document.querySelector('.menu [data-section="'+section+'"]');if(item){const group=item.closest('.nza-menu-group');if(group)expandMenu(group)}$$('.view').forEach(x=>x.classList.toggle('hidden',x.id!=='view-'+section));$$('.menu button').forEach(x=>x.classList.toggle('active',x.dataset.section===section));$('#crumb').textContent=({inicio:'Inicio',productos:'Productos','registro-productos':'Registrar producto',inventario:'Inventario','ingreso-mercaderia':'Registro de mercadería',promociones:'Promociones',pedidos:'Pedidos','vista-previa':'Vista previa',publicar:'Publicar en tienda'})[section];window.scrollTo(0,0);render()}
 function expandMenu(group){document.querySelectorAll('.nza-menu-group').forEach(g=>{const opened=g===group;g.querySelector('.nza-menu-toggle').setAttribute('aria-expanded',String(opened));g.querySelector('.nza-menu-children').hidden=!opened})}
 document.querySelectorAll('.nza-menu-toggle').forEach(b=>b.addEventListener('click',()=>{const group=b.closest('.nza-menu-group');if(b.getAttribute('aria-expanded')==='true'){b.setAttribute('aria-expanded','false');group.querySelector('.nza-menu-children').hidden=true}else expandMenu(group)}));
 $$('[data-section]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.section)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.go)));
@@ -229,4 +229,6 @@ $('#productRows').onclick=e=>{const edit=e.target.closest('[data-edit]'),del=e.t
 $('#inventoryRows').onclick=e=>{const b=e.target.closest('[data-stock]');if(b&&window.NZER_INVENTORY?.select)window.NZER_INVENTORY.select(b.dataset.stock)};
 window.NZER_ADMIN_MOCK={getData:()=>data,save,render,nav,openProduct};render();nav('productos');
 })();
+</script><script>
+(function(){function setTab(tab){document.querySelectorAll('[data-warehouse-tab]').forEach(b=>{let active=b.dataset.warehouseTab===tab;b.classList.toggle('active',active);b.classList.toggle('secondary',!active);b.setAttribute('aria-selected',String(active))});document.querySelectorAll('.nza-warehouse-panel').forEach(p=>p.hidden=p.id!=='nza-warehouse-'+tab)}window.nzaSetWarehouseTab=setTab;document.querySelectorAll('[data-warehouse-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.warehouseTab)));setTab('nuevo')})();
 </script><script src="photo-upload-v1.js?v=1"></script><script src="registro-productos-v1.js?v=4"></script><script src="admin-v2.js?v=4"></script><script src="preview-v1.js?v=7"></script><script src="catalog-tools-v1.js?v=4"></script><script src="dashboard-catalog-v1.js?v=2"></script><script src="inventory-system-v1.js?v=2"></script><script src="ingreso-mercaderia-v1.js?v=1"></script><script src="campaigns-v1.js?v=7"></script></body></html>
