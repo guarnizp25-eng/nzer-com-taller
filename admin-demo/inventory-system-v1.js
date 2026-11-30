@@ -70,10 +70,8 @@ function init(){
 function select(id){
  if(!api.getData().products.some(p=>p.id===id))return;
  active=id;
- const selector=$('#nzaInventoryProduct');
- if(selector)selector.value=id;
- updateCurrent();
- $('#nzaInventoryForm')?.querySelector('[name="quantity"]')?.focus();
+ const product=api.getData().products.find(p=>p.id===id);
+ if(product)window.NZER_ADMIN_MOCK_EDITOR?.(product);
 }
 function updateCurrent(){
  const d=api.getData(),selector=$('#nzaInventoryProduct'),id=selector?.value||active;
@@ -104,7 +102,7 @@ function render(){
  const rows=$('#inventoryRows');
  if(rows)rows.innerHTML=filtered.map(p=>{
   const stock=Number(p.stock)||0;
-  return '<tr><td>'+esc(p.name)+'</td><td>'+esc(p.sku)+'</td><td><strong>'+stock+'</strong></td><td><span class="pill '+(stock<=3?'low':'')+'">'+(stock===0?'Sin unidades':stock<=3?'Stock bajo':'Con unidades')+'</span></td><td><button type="button" class="btn secondary sm" data-stock="'+esc(p.id)+'">Registrar movimiento</button></td></tr>';
+  return '<tr><td>'+esc(p.name)+'</td><td>'+esc(p.sku)+'</td><td><strong>'+stock+'</strong></td><td><span class="pill '+(stock<=3?'low':'')+'">'+(stock===0?'Sin unidades':stock<=3?'Stock bajo':'Con unidades')+'</span></td><td><button type="button" class="btn secondary sm" data-stock="'+esc(p.id)+'">Editar producto</button></td></tr>';
  }).join('')||'<tr><td colspan="5" class="empty">Sin productos coincidentes.</td></tr>';
  const history=$('#nzaInventoryHistoryRows');
  if(history){
@@ -117,31 +115,8 @@ function render(){
  }
  updateCurrent();
 }
-function record(event){
- event.preventDefault();
- const d=api.getData(),f=event.currentTarget,id=f.elements.productId.value,type=f.elements.type.value;
- const p=d.products.find(row=>row.id===id);if(!p){alert('Selecciona un producto.');return}
- if(type==='entrada'){alert('Las compras y reposiciones se registran en Almacén → Ingreso de mercadería.');return}
- const quantity=Number(f.elements.quantity.value),reason=f.elements.reason.value.trim(),reference=f.elements.reference.value.trim();
- if(!validInt(quantity)||(type!=='ajuste'&&quantity===0)){alert('Ingresa una cantidad válida de unidades.');return}
- if(!reason){alert('Indica el motivo del movimiento.');return}
- const prev=balanceFor(d,id);
- const delta=type==='salida'?-quantity:type==='ajuste'?quantity-prev:NaN;
- if(!Number.isSafeInteger(delta)||prev+delta<0||prev+delta>1000000){alert('No hay unidades suficientes o se excedió el límite de registro.');return}
- if(delta===0){alert('El conteo coincide con el saldo actual; no hay movimiento que registrar.');return}
- const after=prev+delta;
- if(!confirm('Registrar '+({entrada:'INGRESO',salida:'SALIDA',ajuste:'AJUSTE'})[type]+' de '+p.name+'\nVariación: '+(delta>0?'+':'')+delta+' unidades\nSaldo: '+prev+' → '+after+'\nMotivo: '+reason+'\n\nSolo afectará el prototipo local.'))return;
- const entry={id:'mov-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),at:iso(),productId:id,sku:p.sku,name:p.name,type,delta,stockAfter:after,reason,reference};
- movements(d).push(entry);
- api.save();
- f.elements.quantity.value='';f.elements.reason.value='';f.elements.reference.value='';
- active=id;render();
-}
 window.NZER_INVENTORY={reconcile,render,select,balanceFor};
 init();
-$('#nzaInventoryForm')?.addEventListener('submit',record);
-$('#nzaInventoryProduct')?.addEventListener('change',e=>{active=e.target.value;updateCurrent()});
-$('#nzaInventoryType')?.addEventListener('change',updateCurrent);
 $('#nzaInventorySearch')?.addEventListener('input',render);
 window.addEventListener('nzer-admin-updated',render);
 render();
