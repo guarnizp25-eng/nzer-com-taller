@@ -22,8 +22,8 @@ async function processFile(f){
   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));
   canvas.getContext('2d').drawImage(bmp,0,0,canvas.width,canvas.height);bmp.close();
   const url=canvas.toDataURL('image/webp',.64);
-  if(url.length>650000)throw Error('La foto es demasiado grande para esta demostración. Usa otra más pequeña.');
-  image.value=url;message.textContent='Fotografía optimizada y lista para guardar en este navegador.';preview();
+  if(url.length>650000)throw Error('La fotografía es demasiado grande. Usa una más pequeña.');
+  image.value=url;message.textContent='Fotografía lista.';preview();
  }catch(e){message.textContent=e.message||'No se pudo leer la imagen.';}
 }
 file.addEventListener('change',()=>processFile(file.files?.[0]));
@@ -41,7 +41,7 @@ form.addEventListener('submit',e=>{
   const p={id:'nzer-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,sku,category:form.elements.category.value,cost,price,stock:0,status:form.elements.status.value,image:src,description:form.elements.description.value.trim()};
   d.products.push(p);api.save();
   if(!api.getData().products.some(x=>x.id===p.id))throw Error('No se pudo confirmar el guardado local.');
-  form.reset();refreshSKU();preview();message.textContent='Producto '+sku+' guardado en este navegador. Registra sus existencias desde Inventario.';
+  form.reset();refreshSKU();preview();message.textContent='Producto '+sku+' guardado.';
  }catch(err){message.textContent=err.message||'No se pudo guardar el producto.';}finally{busy=false;}
 });
 refreshSKU();preview();
