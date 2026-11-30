@@ -1,0 +1,28 @@
+name: NZER ADMIN - Centro de control V4
+on:
+  pull_request:
+    paths:
+      - 'admin-demo/index.html'
+      - 'admin-demo/admin-dashboard-v4*.js'
+      - 'admin-demo/admin-dashboard-v4.css'
+      - 'tests/admin-dashboard-v4.test.cjs'
+      - '.github/workflows/admin-dashboard-v4.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  admin-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit and interaction tests
+        run: node --test tests/admin-dashboard-v4.test.cjs
+      - name: JavaScript syntax
+        run: |
+          node --check admin-demo/admin-dashboard-v4-core.js
+          node --check admin-demo/admin-dashboard-v4.js
+      - name: Whitespace validation
+        run: git diff --check
