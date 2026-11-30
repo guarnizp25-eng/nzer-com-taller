@@ -61,5 +61,11 @@
   };
   return summary;
  }
- return Object.freeze({audit,summarize});
+ function margin(price,cost){
+  if(!positive(price)||!positive(cost))return null;
+  const amount=Math.round((num(price)-num(cost))*100)/100;
+  const percentage=Math.round(amount/num(price)*10000)/100;
+  return {amount,percentage};
+ }
+ return Object.freeze({audit,summarize,margin});
 });
