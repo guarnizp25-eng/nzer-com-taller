@@ -47,7 +47,7 @@ form.addEventListener('submit',e=>{
  e.preventDefault();if(busy)return;busy=true;
  try{
   const d=api.getData(),supplier=form.elements.supplier.value.trim(),date=form.elements.date.value,documentType=form.elements.documentType.value,documentNumber=form.elements.documentNumber.value.trim(),location=form.elements.location.value.trim(),notes=form.elements.notes.value.trim();
-  if(!supplier||!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))throw Error('Indica proveedor y fecha de ingreso.');
+  if(!supplier||!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Indica proveedor y fecha de ingreso.');
   if(!lines.length)throw Error('Agrega al menos un producto.');
   if(documentType!=='Sin comprobante'&&!documentNumber)throw Error('Indica el número de comprobante o selecciona Sin comprobante.');
   const products=lines.map(l=>({p:d.products.find(p=>p.id===l.id),...l}));
@@ -71,7 +71,7 @@ form.addEventListener('submit',e=>{
   window.NZER_INVENTORY?.render();$('#nzaPurchaseMessage').textContent='Ingreso '+id+' registrado. Inventario actualizado.';
  }catch(err){$('#nzaPurchaseMessage').textContent=err.message||'No se pudo registrar.';}finally{busy=false}
 });
-form.elements.date.value=new Date().toLocaleDateString('en-CA',{timeZone:'America/Lima'});
+form.elements.date.value=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 renderProducts();render();
 window.addEventListener('nzer-admin-updated',()=>{renderProducts();render()});
 document.querySelector('[data-section="ingreso-mercaderia"]')?.addEventListener('click',()=>{renderProducts();render()});
