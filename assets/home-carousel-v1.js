@@ -8,7 +8,7 @@
  const status=document.getElementById('n5CarouselStatus');
  const prev=document.getElementById('n5CarouselPrev');
  const next=document.getElementById('n5CarouselNext');
- if(slides.length!==4||dots.length!==4||!prev||!next)return;
+ if(slides.length<1||dots.length!==slides.length||!prev||!next)return;
 
  const DELAY=5000;
  let active=0;
