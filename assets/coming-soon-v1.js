@@ -4,7 +4,7 @@
  const titles={psico:'NZER PSICO',grow:'NZER GROW',desarrollo:'Desarrollo infantil',familia:'Aprende en familia'};
  const key=document.currentScript?.dataset?.comingSoon;
  const title=titles[key];if(!title)return;
- const main=document.querySelector('main');if(main)main.hidden=true;
+ const main=document.querySelector('main');if(main){main.hidden=true;main.style.display='none';}
  const deadline=Date.parse('2027-01-29T13:55:00Z');
  const base=document.currentScript?.dataset?.base||'../';
  const cover=document.createElement('main');cover.className='nzer-soon';cover.setAttribute('aria-labelledby','nzerSoonTitle');
