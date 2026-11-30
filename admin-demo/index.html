@@ -54,7 +54,7 @@
 <label>Costo de compra (S/)<input class="field" name="cost" type="number" min="0" step="0.01" value="0" required></label>
 <label>Precio de venta (S/) *<input class="field" name="price" type="number" min="0" step="0.01" required></label>
 <label>Estado<select class="field" name="status"><option value="Borrador">Borrador</option><option value="Preparado">Preparado para revisión</option></select></label>
-<label>Stock<input class="field" value="0" readonly></label>
+<label>Cantidad inicial (unidades) *<input class="field" name="quantity" type="number" min="0" max="1000000" step="1" value="0" required></label>
 <label class="full">Descripción<textarea class="field" name="description" placeholder="Material, edad sugerida, características y beneficios"></textarea></label>
 </div><div class="separator"></div><h2>Fotografía del producto</h2>
 <div class="nza-upload-area" id="nzaRegisterDrop"><strong>Agregar fotografía</strong><span>JPG, PNG o WEBP</span><input class="field" id="nzaRegisterFile" type="file" accept="image/jpeg,image/png,image/webp"><small>Máximo 8 MB</small></div>
@@ -202,4 +202,4 @@ $('#productRows').onclick=e=>{const edit=e.target.closest('[data-edit]'),del=e.t
 $('#inventoryRows').onclick=e=>{const b=e.target.closest('[data-stock]');if(b&&window.NZER_INVENTORY?.select)window.NZER_INVENTORY.select(b.dataset.stock)};
 window.NZER_ADMIN_MOCK={getData:()=>data,save,render,nav,openProduct};render();nav('productos');
 })();
-</script><script src="photo-upload-v1.js?v=1"></script><script src="registro-productos-v1.js?v=2"></script><script src="admin-v2.js?v=4"></script><script src="preview-v1.js?v=7"></script><script src="catalog-tools-v1.js?v=4"></script><script src="dashboard-catalog-v1.js?v=2"></script><script src="inventory-system-v1.js?v=2"></script><script src="campaigns-v1.js?v=7"></script></body></html>
+</script><script src="photo-upload-v1.js?v=1"></script><script src="registro-productos-v1.js?v=3"></script><script src="admin-v2.js?v=4"></script><script src="preview-v1.js?v=7"></script><script src="catalog-tools-v1.js?v=4"></script><script src="dashboard-catalog-v1.js?v=2"></script><script src="inventory-system-v1.js?v=2"></script><script src="campaigns-v1.js?v=7"></script></body></html>
