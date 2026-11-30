@@ -241,3 +241,26 @@ document.getElementById('productSort')?.addEventListener('change',renderShop);
 renderShop();renderDetail();renderCart();
 document.getElementById('checkoutDemo')?.addEventListener('click',()=>toast('Demostración: no recibimos pedidos ni pagos desde esta web.'))}
 window.addEventListener('DOMContentLoaded',init);
+/* Catálogo central: se activa únicamente con endpoint configurado.
+   Si no existe conexión, se mantiene el catálogo demostrativo actual. */
+async function refreshSharedCatalog(){
+ const endpoint=window.NZER_CATALOG_API_URL;
+ if(!endpoint||!/^https:\/\//.test(endpoint))return;
+ try{
+  const response=await fetch(endpoint,{cache:'no-store',redirect:'follow'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  if(!data.ok||!Array.isArray(data.catalog?.products))throw Error('Catálogo inválido');
+  const categories={Construcción:['construccion','Construcción'],Regalos:['regalos','Regalos'],'Juguetes NZER Kids':['nzer-kids','Juguetes NZER Kids'],Carros:['carros','Carros'],'Madera didáctica':['madera','Madera didáctica'],Otros:['otros','Otros']};
+  const next=data.catalog.products.map(p=>{
+   const [category,categoryLabel]=categories[p.category]||categories.Otros;
+   return {id:p.id,name:p.name,sku:p.sku,category,categoryLabel,price:p.price,stock:p.stock,desc:p.description||'',image:p.image||'',previewImage:p.image||'',bg:'#f4f9e8',tag:'NZER STORE',ages:'Consultar indicaciones del fabricante'};
+  });
+  NZER_PRODUCTS.splice(0,NZER_PRODUCTS.length,...next);
+  renderShop();renderDetail();renderCart();
+  const count=document.getElementById('productCount');
+  if(count)count.textContent=String(next.length)+' productos';
+ }catch(err){console.warn('NZER: catálogo central no disponible',err)}
+}
+window.addEventListener('DOMContentLoaded',()=>{refreshSharedCatalog()});
+
