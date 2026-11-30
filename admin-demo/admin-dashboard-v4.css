@@ -1,0 +1,95 @@
+/* NZER ADMIN — Centro de control V4. SOLO TALLER PÚBLICO. */
+.nza4-dashboard{--nz4-green:#0c5a39;--nz4-orange:#ee7917;--nz4-brown:#69412a;--nz4-border:#e6ebe7;--nz4-ink:#1d3328;--nz4-muted:#64756b;color:var(--nz4-ink)}
+body:has(.nza4-dashboard:not(.hidden)),body:has(#view-productos){background:#f7f9f8}
+.nza4-dashboard .panel{background:#fff;border:1px solid var(--nz4-border);border-radius:12px;box-shadow:none}
+.nza4-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:1px 0 16px}
+.nza4-heading h1{font-size:clamp(27px,2.3vw,35px);letter-spacing:-1px;color:var(--nz4-ink);margin:4px 0 6px;font-weight:800}
+.nza4-heading p{font-size:14px;color:var(--nz4-muted)}
+.nza4-heading-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px}
+.nza4-demo-label{font-size:12px;font-weight:700;color:#23623e;background:#eaf5ed;padding:9px 11px;border-radius:999px;white-space:nowrap}
+.nza4-heading .btn{border-radius:8px;font-size:13px;padding:10px 12px}
+.nza4-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.nza4-kpi{display:flex;flex-direction:column;gap:5px;min-width:0;background:white;border:1px solid var(--nz4-border);border-radius:12px;padding:16px 17px;min-height:114px;position:relative}
+.nza4-kpi:before{content:"";position:absolute;width:4px;height:37px;left:0;top:15px;background:var(--nz4-green);border-radius:0 5px 5px 0}
+.nza4-kpi.orange:before{background:var(--nz4-orange)}
+.nza4-kpi .nza4-kpi-title{color:var(--nz4-muted);font-size:13px;font-weight:650}
+.nza4-kpi strong{font-size:clamp(25px,2.2vw,35px);font-weight:800;color:var(--nz4-ink);line-height:1.05;letter-spacing:-1px}
+.nza4-kpi small{font-size:11px;color:#78847d;font-weight:550;line-height:1.35}
+.nza4-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.75fr);gap:13px;align-items:stretch}
+.nza4-dashboard .nza4-main .panel{padding:17px}
+.nza4-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;margin-bottom:14px}
+.nza4-panel-heading h2{font-size:19px;font-weight:800;margin:3px 0 4px;letter-spacing:-.35px;color:var(--nz4-ink)}
+.nza4-panel-heading p{font-size:12px;color:var(--nz4-muted)}
+.nza4-panel-heading .eyebrow{color:var(--nz4-orange);letter-spacing:.05em;font-size:10px}
+.nza4-count{display:inline-flex;background:#fff0e4;color:#a55416;border-radius:10px;font-size:12px;padding:7px 10px;font-weight:750;white-space:nowrap}
+.nza4-alerts{display:grid;gap:1px}
+.nza4-alert{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid #edf0ed}
+.nza4-alert:last-child{border-bottom:0}
+.nza4-alert-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#fef0e4;color:#af611c;font-size:16px;font-weight:850}
+.nza4-alert-icon.low{background:#eaf5ed;color:#267648}
+.nza4-alert-copy{min-width:0}
+.nza4-alert-copy strong{display:block;font-size:13px;color:var(--nz4-ink);font-weight:760}
+.nza4-alert-copy small{display:block;color:#78857b;font-size:11px;margin-top:3px}
+.nza4-alert-action{font-size:12px;font-weight:700;color:var(--nz4-green);border:1px solid #d5e7dc;background:#fff;border-radius:7px;padding:8px 10px;white-space:nowrap}
+.nza4-alert-action:hover,.nza4-alert-action:focus-visible{background:#e9f5ec}
+.nza4-readiness-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}
+.nza4-readiness-summary strong{font-size:31px;line-height:1;letter-spacing:-1px;color:var(--nz4-green);font-weight:800}
+.nza4-readiness-summary span{display:block;font-size:12px;color:var(--nz4-muted)}
+.nza4-progress{height:12px;overflow:hidden;border-radius:8px;background:#eaf0eb}
+.nza4-progress span{display:block;height:100%;max-width:100%;background:linear-gradient(90deg,#148454,#2da766);border-radius:8px}
+.nza4-readiness-detail{display:grid;gap:8px;margin:16px 0 10px}
+.nza4-readiness-detail div{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:7px;color:var(--nz4-muted)}
+.nza4-readiness-detail strong{color:var(--nz4-ink)}
+.nza4-separator{height:1px;background:#e9efeb;margin:17px 0}
+.nza4-connection{display:flex;gap:10px;background:#f5f8f5;border-radius:10px;padding:12px}
+.nza4-connection-icon{font-size:22px}
+.nza4-connection strong{font-size:13px}
+.nza4-connection p{font-size:12px;color:#6a766d;margin-top:4px;line-height:1.45}
+.nza4-section-head{margin:19px 0 11px}
+.nza4-section-head h2{font-size:20px;font-weight:790;margin:0 0 3px}
+.nza4-section-head p{font-size:12px;color:var(--nz4-muted)}
+.nza4-modules{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.nza4-modules button{border:1px solid var(--nz4-border);display:flex;align-items:flex-start;text-align:left;flex-direction:column;gap:7px;border-radius:11px;background:#fff;padding:14px 13px;min-height:128px;min-width:0}
+.nza4-modules button:hover,.nza4-modules button:focus-visible{border-color:#ef8f44;box-shadow:0 5px 18px rgba(40,74,52,.07);transform:translateY(-1px)}
+.nza4-module-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:9px;font-size:21px;font-weight:800}
+.nza4-module-icon.icon-orange{color:#bf610b;background:#fff0e3}
+.nza4-module-icon.icon-green{color:#1a7845;background:#e7f5ec}
+.nza4-modules strong{font-size:13px;color:var(--nz4-ink);font-weight:800}
+.nza4-modules small{font-size:11px;line-height:1.35;color:var(--nz4-muted)}
+.nza4-lower{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.75fr);gap:13px;margin-top:15px}
+.nza4-dashboard .nza4-lower .panel{padding:17px;min-width:0}
+.nza4-review-list{display:grid;gap:1px}
+.nza4-review-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.65fr) auto;align-items:center;gap:10px;border-bottom:1px solid #edf0ed;padding:11px 2px}
+.nza4-review-row:last-child{border-bottom:0}
+.nza4-review-row strong{font-size:12px;display:block;color:var(--nz4-ink)}
+.nza4-review-row small{color:#839085;font-size:11px}
+.nza4-review-issue{font-size:11px;color:#955927;background:#fff5e8;display:inline-block;border-radius:5px;padding:5px 7px;text-align:left}
+.nza4-review-row button{border:1px solid #d6e5d9;background:#fff;border-radius:7px;font-size:12px;font-weight:700;color:#17633b;padding:7px 10px}
+.nza4-review-row button:hover{background:#ebf7ee}
+.nza4-categories{display:grid;gap:10px;margin-top:6px}
+.nza4-cat-name{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:5px}
+.nza4-cat-name b{font-weight:700;color:var(--nz4-ink)}
+.nza4-cat-name span{color:var(--nz4-muted)}
+.nza4-cat-track{height:7px;border-radius:20px;background:#e8efea;overflow:hidden}
+.nza4-cat-track i{display:block;background:#147746;height:100%;border-radius:20px}
+.nza4-campaign-note{margin-top:17px;background:#f7f9f6;padding:12px;border-radius:9px;font-size:12px;color:var(--nz4-muted)}
+.nza4-campaign-note strong{color:var(--nz4-ink);display:block;margin-bottom:5px;font-size:12px}
+.nza4-empty{background:#f7faf8;border:1px dashed #d5e5dc;border-radius:10px;color:#64796d;padding:22px;text-align:center;font-size:13px}
+.nza4-disclaimer{font-size:11px;color:#7b877d;line-height:1.5;margin:14px 2px 0}
+@media(max-width:1450px){.nza4-modules{grid-template-columns:repeat(3,minmax(0,1fr))}.nza4-modules button{min-height:104px}}
+@media(max-width:1050px){.nza4-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.nza4-main,.nza4-lower{grid-template-columns:1fr}}
+@media(max-width:710px){.nza4-heading-actions{justify-content:flex-start}.nza4-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.nza4-main .panel,.nza4-lower .panel{padding:13px!important}.nza4-dashboard .nza4-heading .btn{font-size:12px}}
+@media(max-width:450px){.nza4-heading h1{font-size:27px}.nza4-kpis{gap:7px}.nza4-kpi{padding:13px;min-height:100px}.nza4-kpi strong{font-size:27px}.nza4-review-row{grid-template-columns:minmax(0,1fr) auto}.nza4-review-issue{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.nza4-modules button{transform:none!important}}
+
+/* Editor Productos: cálculo instantáneo, no margen comercial certificado. */
+#view-productos .nza4-margin{
+ border:1px solid #d7e5db;background:#f2f8f2;color:#26583b;font-size:12px;
+ padding:9px 11px;border-radius:8px;line-height:1.45;
+}
+#view-productos .nza4-margin[data-margin-status="unknown"]{
+ background:#fff9ed;border-color:#f2dfc2;color:#916735;
+}
+#view-productos .nza4-margin[data-margin-status="negative"]{
+ background:#fff0ec;border-color:#f6c9bd;color:#a73721;
+}
