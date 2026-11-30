@@ -76,3 +76,24 @@ test('dashboard JavaScript parses; KPIs reflect edited local catalog and provide
  elements.get('nza4AddProduct').listeners.click();
  assert.deepEqual(calls.slice(-2),[['nav','productos'],['openProduct',undefined]]);
 });
+
+
+test('estimated margin only exists when cost and price were deliberately entered',()=>{
+ assert.equal(core.margin(89,0),null);
+ assert.equal(core.margin(0,22),null);
+ assert.equal(core.margin(89,40).amount,49);
+ assert.equal(core.margin(89,40).percentage,55.06);
+ assert.equal(core.margin(30,40).amount,-10);
+ assert.equal(core.margin(30,40).percentage,-33.33);
+});
+test('product quick editor includes reference cost but keeps stock read-only',()=>{
+ const html=fs.readFileSync('admin-demo/index.html','utf8');
+ const script=fs.readFileSync('admin-demo/admin-v2.js','utf8');
+ new vm.Script(script);
+ assert.match(html,/Costo estimado de prueba \(S\/\)/);
+ assert.match(html,/id="nza4ProductMargin"/);
+ assert.match(html,/name="stock"[^>]*readonly/);
+ assert.match(script,/p\.cost=cost/);
+ assert.match(script,/actualizarMargenReferencial_/);
+ assert.match(script,/stock\.readOnly=true/);
+});
