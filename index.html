@@ -1,5 +1,19 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Conoce NZER Kids, un espacio de cuidado, juego y desarrollo infantil en Cruce La Joya. Encuentra actividades gratuitas para hacer en familia."><meta name="theme-color" content="#FFFFFF"><title>NZER Kids | Cuidado, juego y desarrollo infantil</title><link rel="icon" type="image/svg+xml" sizes="any" href="./nzer-nz-transparente.svg"><link rel="stylesheet" href="./portada-paleta.css"><style>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Conoce NZER Kids, un espacio de cuidado, juego y desarrollo infantil en Cruce La Joya. Encuentra actividades gratuitas para hacer en familia."><meta name="theme-color" content="#FFFFFF"><title>NZER Kids | Cuidado, juego y desarrollo infantil</title><link rel="icon" type="image/svg+xml" sizes="any" href="./nzer-nz-transparente.svg"><style id="nzer-intro-style">
+.nzer-intro[hidden]{display:none}
+.nzer-intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#f0f6ec 0%,#fff 66%);color:#4b3023;text-align:center;padding:1.25rem;animation:nzer-intro-out 1.65s ease both}
+.nzer-intro__center{display:grid;justify-items:center;gap:1.05rem;animation:nzer-intro-in .52s cubic-bezier(.2,.75,.32,1) both}
+.nzer-intro__mark{position:relative;isolation:isolate;display:grid;place-items:center;width:clamp(7.5rem,27vw,10.5rem);aspect-ratio:1}
+.nzer-intro__mark::before{content:"";position:absolute;inset:-12%;z-index:-1;border-radius:50%;background:radial-gradient(circle,#d5e5ca 0%,#e9f2e3 36%,transparent 69%);animation:nzer-intro-halo 1.3s ease both}
+.nzer-intro__mark img{display:block;width:74%;height:auto;filter:drop-shadow(0 .3rem .55rem #4b302328)}
+.nzer-intro__text{font:850 clamp(1.35rem,5vw,2.05rem)/1.15 Nunito,system-ui,sans-serif;letter-spacing:-.025em}
+.nzer-intro__spark{position:absolute;top:var(--y);left:var(--x);width:var(--s);aspect-ratio:1;background:var(--c);clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);animation:nzer-intro-spark .88s var(--d) ease-out both}
+@keyframes nzer-intro-in{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nzer-intro-halo{from{opacity:0;transform:scale(.7)}42%{opacity:1}to{opacity:.8;transform:scale(1.08)}}
+@keyframes nzer-intro-spark{from{opacity:0;transform:translate(0,5px) scale(.15)}33%,57%{opacity:.92;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(2px,-7px) scale(.55)}}
+@keyframes nzer-intro-out{0%,77%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.nzer-intro{display:none}}
+</style><link rel="stylesheet" href="./portada-paleta.css"><style>
 .feature-grid{grid-template-columns:minmax(0,1fr)}
 @media(max-width:630px){
   .hero.wrap{width:100%;border-radius:0;border-inline:0}
@@ -44,7 +58,35 @@ html:has(#nzer-ingreso-2027[open]){overflow:hidden}
 .nzer-visor[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}.nzer-visor::backdrop{background:#151912de}.nzer-visor-bar,.nzer-visor-nav{display:flex;align-items:center;padding:.3rem .65rem;gap:.75rem}.nzer-visor-bar{justify-content:space-between}.nzer-visor-nav{justify-content:center;padding-bottom:max(.4rem,env(safe-area-inset-bottom))}.nzer-visor-nombre{padding-inline:.3rem;font-size:.96rem}.nzer-visor button{font:800 1.55rem Nunito,system-ui,sans-serif;width:43px;height:43px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff55;background:#343f32;color:#fff;cursor:pointer;flex:none}.nzer-visor button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .nzer-visor-lienzo{width:100%;height:100%;display:grid;place-items:center;min-height:0;min-width:0;padding:0 6px;touch-action:pan-y}.nzer-visor-lienzo img{display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;object-position:center}.nzer-visor-nav span{font-size:.88rem;min-width:3rem;text-align:center}@media(max-width:650px){.nzer-visor{width:98vw;height:96dvh;border-radius:.55rem}.nzer-visor-lienzo{padding:0 3px}}
 </style><style id="nzer-bloques-media">.valla-scene-bloques video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%;background:#526744}.valla-caption-video{color:#fff;text-decoration:none;width:max-content;max-width:calc(100% - 4rem);line-height:1.1}.valla-caption-video small{display:block;font-size:clamp(.77rem,1.55vw,.98rem);text-decoration:underline;text-underline-offset:.16em;margin-top:.3rem}.valla-caption-video:focus-visible{outline:2px solid #fff;outline-offset:4px}.nzer-actividad-real{scroll-margin-top:6rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(1rem,5vw,4rem);align-items:center;max-width:1050px;margin-block:1.4rem 3.25rem}.nzer-actividad-copy h2{font-size:clamp(1.7rem,4vw,2.9rem);line-height:1.05;letter-spacing:-.04em;margin:.45rem 0 .65rem}.nzer-actividad-copy>p:not(.eyebrow){max-width:48ch;margin:.6rem 0}.nzer-actividad-duracion{color:#547049;font-weight:850}.nzer-actividad-media{display:grid;place-items:center;border-radius:1.1rem;background:#edf3e9;padding:.9rem}.nzer-actividad-media video{width:min(100%,290px);height:auto;display:block;aspect-ratio:9/16;border-radius:.75rem;background:#192017}@media(max-width:650px){.nzer-actividad-real{grid-template-columns:1fr}.nzer-actividad-media video{width:min(100%,315px)}.valla-caption-video{bottom:2.5rem}}</style><style>.nzer-actividades{display:block}.nzer-actividades-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem);margin-top:1.2rem}.nzer-clip{min-width:0}.nzer-clip h3{margin:0}.nzer-clip p{margin:.2rem 0 .55rem}.nzer-clip video{aspect-ratio:228/404}@media(max-width:580px){.nzer-actividades-grid{grid-template-columns:1fr}}</style><style>.nzer-video-sound{margin-top:.55rem;padding:.5rem .85rem;border:1px solid #617c57;border-radius:999px;background:#fff;color:#344c2c;font:inherit;font-weight:800;cursor:pointer}.nzer-video-sound:focus-visible{outline:2px solid #344c2c;outline-offset:3px}</style><style>#care-2027.care-valla{grid-template-columns:minmax(0,1fr)}</style></head>
-<body id="inicio"><a class="skip" href="#contenido">Ir al contenido</a>
+<body id="inicio">
+<div id="nzer-intro" class="nzer-intro" hidden aria-hidden="true">
+  <div class="nzer-intro__center">
+    <div class="nzer-intro__mark">
+      <img src="./nzer-nz-transparente.svg" alt="" width="124" height="124">
+      <span class="nzer-intro__spark" style="--x:8%;--y:20%;--s:15%;--c:#97af83;--d:.18s"></span>
+      <span class="nzer-intro__spark" style="--x:83%;--y:8%;--s:14%;--c:#e19b72;--d:.30s"></span>
+      <span class="nzer-intro__spark" style="--x:87%;--y:72%;--s:10%;--c:#97af83;--d:.42s"></span>
+      <span class="nzer-intro__spark" style="--x:1%;--y:65%;--s:8%;--c:#e19b72;--d:.34s"></span>
+    </div>
+    <strong class="nzer-intro__text">Bienvenidos a NZER Kids</strong>
+  </div>
+</div>
+<script id="nzer-intro-script">(()=>{
+  const intro=document.getElementById('nzer-intro');
+  if(!intro||document.hidden||(location.hash&&location.hash!=='#inicio')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  intro.hidden=false;
+  let timer;
+  const events=['pointerdown','keydown','wheel','focusin','pagehide'];
+  const end=()=>{
+    intro.hidden=true;
+    clearTimeout(timer);
+    for(const type of events)window.removeEventListener(type,end,true);
+  };
+  intro.addEventListener('animationend',e=>{if(e.target===intro)end()});
+  for(const type of events)window.addEventListener(type,end,{capture:true,passive:true});
+  timer=setTimeout(end,1850);
+})();</script>
+<a class="skip" href="#contenido">Ir al contenido</a>
 <header class="site-header"><div class="top wrap"><div class="nzer-brand-group"><a href="#inicio" class="brand" aria-label="Nzer, inicio"><span class="nzer-wordmark" aria-hidden="true"></span></a><div class="nzer-header-social" role="group" aria-label="Redes sociales de NZER"><a href="https://www.instagram.com/nzerkids/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@nzer.kids" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v12a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2 5 5 5"/></svg><span>TikTok</span></a><a href="https://www.facebook.com/share/1FVVscz3KY/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 21v-8H18l.5-3h-3.8V8.2c0-1.1.3-1.8 1.9-1.8h2V3.7c-.4 0-1.5-.1-2.8-.1-2.8 0-4.8 1.7-4.8 4.7V10H8v3h3v8h3.7Z" fill="currentColor" stroke="none"/></svg><span>Facebook</span></a></div></div><nav class="nzer-main-nav" aria-label="Navegación principal"><a href="/" aria-current="page">Inicio</a><a href="/nosotros/" target="_blank" rel="noopener">Nosotros</a><a href="/propuesta/" target="_blank" rel="noopener">Propuesta educativa</a><a href="/videos/" target="_blank" rel="noopener">Videos</a><a href="/blog/" target="_blank" rel="noopener">Blog</a><a href="#agenda-visita">Visítanos</a></nav><details class="nzer-menu"><summary>Menú</summary><nav aria-label="Navegación móvil"><a href="/" aria-current="page">Inicio</a><a href="/nosotros/" target="_blank" rel="noopener">Nosotros</a><a href="/propuesta/" target="_blank" rel="noopener">Propuesta educativa</a><a href="/videos/" target="_blank" rel="noopener">Videos</a><a href="/blog/" target="_blank" rel="noopener">Blog</a><a href="#agenda-visita">Visítanos</a></nav></details></div></header>
 <main id="contenido"><section class="care-valla" id="care-2027" aria-labelledby="care-2027-title" aria-roledescription="carrusel" data-intervalo="3000">
 
