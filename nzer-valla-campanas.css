@@ -1,0 +1,11 @@
+.valla-anuncio{background:#fff}
+.valla-anuncio::after{content:none}
+.valla-anuncio .valla-anuncio-enlace{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;border:0;padding:0;background:white;cursor:pointer;color:inherit}
+.valla-anuncio-enlace img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.valla-anuncio-enlace:focus-visible{outline:3px solid #57704b;outline-offset:-4px;z-index:1}
+.nzer-valla-barra{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:44px}
+.nzer-valla-controles:not([hidden]){display:flex;align-items:center;gap:.2rem}
+.nzer-valla-controles button{display:grid;place-items:center;min-height:40px;min-width:34px;padding:.2rem .5rem;border:1px solid #d8e1d4;border-radius:2rem;background:#fff;color:#4b3023;font:800 .78rem Nunito,system-ui,sans-serif;cursor:pointer}
+.nzer-valla-controles [aria-current="true"]{background:#e4ecdf;border-color:#8a9d80}
+.nzer-valla-controles button:focus-visible{outline:2px solid #57704b;outline-offset:2px}
+@media(max-width:380px){.nzer-valla-controles{gap:.12rem}.nzer-valla-controles button{min-width:30px;padding-inline:.33rem}}
