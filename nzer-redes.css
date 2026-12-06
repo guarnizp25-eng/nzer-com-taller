@@ -1,0 +1,25 @@
+
+.nzer-social-contact{border-top:1px solid #dbe4d6;margin-top:1.5rem;padding-top:1rem}
+.nzer-social-footer-content{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem;margin-block:.5rem 1rem}
+.nzer-social-heading{margin:0;color:#4b3023;font-weight:850}
+.nzer-social-list{display:flex;align-items:center;gap:.4rem}
+a.nzer-social-link{box-sizing:border-box;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:#fff;border:2px solid white;text-decoration:none;box-shadow:0 3px 9px #27302124}
+.nzer-social-link svg{width:22px;height:22px}
+.nzer-social-ig{background:linear-gradient(145deg,#6237b5,#c52e76 58%,#e16042)}
+.nzer-social-tt{background:#18181b}
+.nzer-social-fb{background:#0866ff}
+.nzer-social-float{--nzer-social-size:55px;position:fixed;z-index:19;top:calc(50% + 38px);right:max(.7rem,env(safe-area-inset-right));width:57px;color:#33442c;font-family:Nunito,system-ui,sans-serif}
+.nzer-social-float summary{display:grid;justify-items:center;gap:.22rem;cursor:pointer;font-size:.69rem;line-height:1;font-weight:900;list-style:none}
+.nzer-social-float summary::-webkit-details-marker{display:none}
+.nzer-social-float summary>span:last-child{padding:.26rem .29rem;background:#fff;border-radius:1rem;box-shadow:0 3px 9px #27302124;white-space:nowrap}
+.nzer-social-trigger-icon{box-sizing:border-box;display:grid;place-items:center;width:var(--nzer-social-size);height:var(--nzer-social-size);border-radius:50%;border:2px solid #fff;background:#e3ecdd;box-shadow:0 5px 16px #27302138}
+.nzer-social-trigger-icon svg{width:23px;height:23px}
+.nzer-social-float[open] .nzer-social-trigger-icon{background:#405438;color:#fff}
+.nzer-social-float .nzer-social-pop{position:absolute;top:0;right:calc(100% + .45rem);display:none}
+.nzer-social-float[open] .nzer-social-pop{display:flex;animation:nzer-social-reveal .24s ease-out both}
+.nzer-social-float .nzer-social-link{width:var(--nzer-social-size);height:var(--nzer-social-size);box-shadow:0 5px 16px #27302145}
+.nzer-social-float .nzer-social-link svg{width:26px;height:26px}
+.nzer-social-link:focus-visible,.nzer-social-float summary:focus-visible{outline:3px solid #4b3023;outline-offset:3px}
+@keyframes nzer-social-reveal{from{opacity:0;transform:translateX(.65rem)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:650px){.nzer-social-float{--nzer-social-size:50px;width:50px;top:calc(50% + 32px)}}
+@media(prefers-reduced-motion:reduce){.nzer-social-float[open] .nzer-social-pop{animation:none}}
