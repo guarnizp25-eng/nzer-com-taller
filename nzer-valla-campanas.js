@@ -6,7 +6,7 @@
  const credit=document.querySelector('#nzer-valla-credito'), intro=document.querySelector('#nzer-intro');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let index=0, timer, paused=reduce.matches, visible=true;
- const updateLabel=()=>{toggle.textContent=paused?'Reanudar':'Pausar';};
+ const updateLabel=()=>{const label=paused?'Reanudar':'Pausar';toggle.textContent=label;toggle.setAttribute('aria-label',label+' carrusel');toggle.dataset.paused=String(paused);};
  const select=(next)=>{
    index=next;
    slides.forEach((slide,i)=>{
@@ -21,7 +21,7 @@
  };
  const schedule=()=>{
    clearTimeout(timer);
-   if(paused||!visible||document.hidden||(intro&&!intro.hidden)||document.querySelector('dialog[open]')||stage.contains(document.activeElement))return;
+   if(paused||!visible||document.hidden||(intro&&!intro.hidden)||document.querySelector('dialog[open]')||(stage.contains(document.activeElement)&&!bar.contains(document.activeElement)))return;
    timer=setTimeout(()=>select((index+1)%slides.length),Number(slides[index].dataset.ms));
  };
  choices.forEach((b,i)=>b.addEventListener('click',()=>{paused=true;updateLabel();select(i);}));
