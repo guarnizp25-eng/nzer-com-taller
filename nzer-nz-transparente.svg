@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<title>Nz</title>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path id="N" d="M4.5 25V7l10 18V7" stroke="#4B3023" stroke-width="5"/>
+<path id="z" d="M21 14q3.7-.48 7.4 0L20.5 25h8" stroke="#4B3023" stroke-width="4.5"/>
+<path d="M4.5 25V7l10 18V7" stroke="#E19B72" stroke-width="3.9"/>
+<path d="M21 14q3.7-.48 7.4 0L20.5 25h8" stroke="#93A680" stroke-width="3.45"/>
+</g>
+</svg>
