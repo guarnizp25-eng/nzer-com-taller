@@ -1,0 +1,18 @@
+@media (max-width:740px) {
+  .site-header .top.wrap{position:relative;display:block;max-width:none;width:100%;padding:0;margin:0;overflow:visible}
+  .site-header .top>.brand,.site-header .top>.nzer-brand-group{width:max-content;max-width:calc(100% - 78px);min-height:56px;align-content:center;margin-inline-start:clamp(16px,5vw,24px);padding-block:4px}
+  .site-header .top>.brand{display:inline-flex;align-items:center}
+  .site-header .nzer-menu{display:block}
+  .site-header .nzer-menu summary{position:absolute;inset-block-start:6px;inset-inline-end:clamp(12px,4vw,22px)}
+  .site-header .nzer-menu summary .nzer-menu-close,.site-header .nzer-menu[open] summary .nzer-menu-open{display:none}
+  .site-header .nzer-menu[open] summary .nzer-menu-close{display:block}
+  .site-header .nzer-menu:not([open]) nav{display:none}
+  .site-header .nzer-menu nav{display:grid;position:static;width:100%;max-width:none;box-sizing:border-box;max-height:min(66vh,410px);max-height:min(66dvh,410px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:0;border-top:1px solid #e8ede5;border-radius:0;margin:0;padding:0 0 14px;gap:0;box-shadow:none}
+  .site-header .nzer-menu[open] nav{animation:nzer-mobile-menu-in .2s ease-out both}
+  .site-header .nzer-menu nav a{display:flex;justify-content:flex-start;align-items:center;min-height:45px;margin:0;padding:8px clamp(20px,6vw,30px);border:0;border-bottom:1px solid #edf1eb;border-radius:0;text-decoration:none;background:#fff;color:var(--nogal,#4b3023);font-size:1rem}
+  .site-header .nzer-menu nav a[aria-current="page"]{background:#f4f8f1;box-shadow:inset 4px 0 #93a680}
+  .site-header .nzer-menu nav a:focus-visible{outline:2px solid #426044;outline-offset:-3px}
+  .site-header .nzer-menu nav .nzer-menu-visit{min-height:45px;margin:12px clamp(20px,6vw,30px) 0;border:0;border-radius:10px;justify-content:space-between;padding:8px 14px;background:#dce9d7;color:#2f4b35}
+}
+@keyframes nzer-mobile-menu-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.site-header .nzer-menu[open] nav{animation:none}}
