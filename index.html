@@ -5,12 +5,12 @@
 .nzer-intro__center{display:grid;justify-items:center;gap:1.05rem;mix-blend-mode:multiply;animation:nzer-intro-in .52s cubic-bezier(.2,.75,.32,1) both}
 .nzer-intro__mark{position:relative;isolation:isolate;display:grid;place-items:center;width:clamp(12.25rem,60vw,19rem);aspect-ratio:1.55}
 .nzer-intro__mark::before{content:"";position:absolute;inset:-12%;z-index:-1;border-radius:50%;background:radial-gradient(circle,#d5e5ca 0%,#e9f2e3 36%,transparent 69%);animation:nzer-intro-halo 1.3s ease both}
-.nzer-intro__mark .nzer-wordmark{width:78%;mix-blend-mode:multiply}
+.nzer-intro__mark .nzer-wordmark{grid-area:1/1;width:78%;mix-blend-mode:multiply}
+.nzer-intro__mark .nzer-intro__ray{z-index:1;mix-blend-mode:normal;filter:url(#nzer-ray-tint);clip-path:inset(0 0 21% 0);mask:linear-gradient(112deg,transparent 37%,#0005 45%,#000 50%,#0007 55%,transparent 63%) 100% 0/270% 100% no-repeat;animation:nzer-intro-sweep 2.65s .55s ease-in-out both}
+@keyframes nzer-intro-sweep{from{mask-position:100% 0}to{mask-position:0% 0}}
 .nzer-intro__text{font:850 clamp(1.35rem,5vw,2.05rem)/1.15 Nunito,system-ui,sans-serif;letter-spacing:-.025em}
-.nzer-intro__spark{position:absolute;top:var(--y);left:var(--x);width:var(--s);aspect-ratio:1;background:var(--c);clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);animation:nzer-intro-spark 1.18s var(--d) ease-out 3 both}
 @keyframes nzer-intro-in{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes nzer-intro-halo{from{opacity:0;transform:scale(.7)}42%{opacity:1}to{opacity:.8;transform:scale(1.08)}}
-@keyframes nzer-intro-spark{from{opacity:0;transform:translate(0,5px) scale(.15)}33%,57%{opacity:.92;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(2px,-7px) scale(.55)}}
 @keyframes nzer-intro-out{0%,93%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.nzer-intro{display:none}}
 </style><link rel="stylesheet" href="./portada-paleta.css"><style>
@@ -63,10 +63,8 @@ html:has(#nzer-ingreso-2027[open]){overflow:hidden}
   <div class="nzer-intro__center">
     <div class="nzer-intro__mark">
       <span class="nzer-wordmark" aria-hidden="true"></span>
-      <span class="nzer-intro__spark" style="--x:4%;--y:13%;--s:9%;--c:#97af83;--d:.18s"></span>
-      <span class="nzer-intro__spark" style="--x:87%;--y:8%;--s:9%;--c:#e19b72;--d:.30s"></span>
-      <span class="nzer-intro__spark" style="--x:90%;--y:73%;--s:6%;--c:#97af83;--d:.42s"></span>
-      <span class="nzer-intro__spark" style="--x:2%;--y:68%;--s:5%;--c:#e19b72;--d:.34s"></span>
+      <span class="nzer-wordmark nzer-intro__ray" aria-hidden="true"></span>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="nzer-ray-tint" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.13 0 0 0 .10  0 1.12 0 0 .12  0 0 1.02 0 .16  -1.25 -2.5 -1.25 0 4.94"/></filter></svg>
     </div>
     <strong class="nzer-intro__text">Bienvenidos a NZER Kids</strong>
   </div>
