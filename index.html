@@ -85,7 +85,7 @@ html:has(#nzer-ingreso-2027[open]){overflow:hidden}
 .care-form-institucional .care-form-submit{min-height:48px;padding:.62rem .85rem;display:flex;align-items:center;justify-content:center;gap:.58rem;border:1px solid #2d5038;border-radius:.5rem;background:#2d5038;color:white;font:850 .98rem Nunito,system-ui,sans-serif;cursor:pointer}
 .care-form-institucional .care-form-submit:hover{background:#22412c}
 @media(max-width:540px){.care-form-institucional .care-form{grid-template-columns:1fr;gap:.66rem}.care-form-institucional .care-form-intro{padding:.8rem 0 .78rem}}
-</style><style>#care-form-dialog.care-form-privado{padding:clamp(.65rem,2vw,1.05rem);width:min(calc(100% - 1rem),660px)}.care-form-privado .care-form-top{padding:.1rem .35rem .45rem}.care-form-privado iframe{display:block;width:100%;height:clamp(270px,calc(100dvh - 9.7rem),680px);border:0;background:#fff}.care-form-privado .care-form-alternativa{margin:.4rem .35rem 0;font-size:.8rem;text-align:center}.care-form-alternativa a{color:#294632;text-underline-offset:.18em}.care-form-alternativa a:focus-visible{outline:2px solid #47674c;outline-offset:3px}</style><style id="nzer-agenda-expres-ui">html:has(#nzer-agenda-expres[open]){overflow:hidden;scrollbar-gutter:stable}
+</style><style>#care-form-dialog.care-form-privado{padding:clamp(.65rem,2vw,1.05rem);width:min(calc(100% - 1rem),660px)}.care-form-privado .care-form-top{padding:.1rem .35rem .45rem}.care-form-privado iframe{display:block;width:100%;height:clamp(270px,calc(100dvh - 9.7rem),680px);border:0;background:#fff}.care-form-privado .care-form-alternativa{margin:.4rem .35rem 0;font-size:.8rem;text-align:center}.care-form-alternativa a{color:#294632;text-underline-offset:.18em}.care-form-alternativa a:focus-visible{outline:2px solid #47674c;outline-offset:3px}</style><style id="nzer-agenda-expres-ui">
 #nzer-agenda-expres{box-sizing:border-box;width:min(calc(100% - 1.15rem),850px);max-width:none;max-height:calc(100dvh - 1.15rem);overflow:auto;overscroll-behavior:contain;border:1px solid #dae5d8;border-top:4px solid #607958;border-radius:16px;background:#fff;color:#253129;padding:0;box-shadow:0 25px 75px #132f2160}
 #nzer-agenda-expres[open]{animation:nzer-agenda-in .2s ease-out}
 #nzer-agenda-expres::backdrop{background:#23322766;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -178,7 +178,8 @@ let chosen=add(today,1);while(!allowed(chosen))chosen=add(chosen,1);let current=
 const agendaSection=document.querySelector('#agenda-visita'),agendaTitle=document.querySelector('#nzer-visita-title'),agendaCopy=document.querySelector('.nzer-agenda-head > p:last-child'),expressDialog=document.querySelector('#nzer-agenda-expres'),expressContent=expressDialog.querySelector('.nzer-agenda-expres-body');
 const originalTitle=agendaTitle.textContent, originalCopy=agendaCopy.textContent,home=document.createComment('original agenda location');
 agendaSection.before(home);
-let agendaTrigger=null, originalCalendar=null;
+let agendaTrigger=null, originalCalendar=null, pageY=0;
+const keepPage=()=>window.scrollTo({top:pageY,behavior:"instant"});
 function useAgendaMode(nextMode){
   if(nextMode===expres)return;
   expres=nextMode;
@@ -199,11 +200,13 @@ document.querySelectorAll('a[href="#agenda-visita"]').forEach(a=>a.addEventListe
   event.preventDefault();
   if(expressDialog.open)return;
   agendaTrigger=a;
+  pageY=window.scrollY;
   originalCalendar={chosen,current,selected,href:send.getAttribute('href'),feedback:out.textContent};
   useAgendaMode(true);
   expressContent.append(agendaSection);
   expressDialog.showModal();
   expressDialog.scrollTop=0;
+  keepPage();
 }));
 expressDialog.querySelector('.nzer-agenda-expres-close').addEventListener('click',()=>expressDialog.close());
 expressDialog.addEventListener('click',event=>{
@@ -216,6 +219,7 @@ expressDialog.addEventListener('close',()=>{
   useAgendaMode(false);
   if(originalCalendar){({chosen,current,selected}=originalCalendar);drawCalendar();drawSlots();if(selected&&originalCalendar.href){send.setAttribute('href',originalCalendar.href);out.textContent=originalCalendar.feedback}originalCalendar=null}
   agendaTrigger?.focus({preventScroll:true});
+  keepPage();
 });
 const e=(tag,cls,label)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(label)node.textContent=label;return node};const button=(label,cls,name)=>{const x=e('button',cls,label);x.type='button';if(name)x.setAttribute('aria-label',name);return x};
 function drawCalendar(focusDate){grid.replaceChildren();monthLabel.textContent=monthLong.format(current);prev.disabled=month(current,-1)<month(today);next.disabled=month(current,1)>month(last);for(const [short,long] of [['L','Lunes'],['M','Martes'],['M','Miércoles'],['J','Jueves'],['V','Viernes'],['S','Sábado'],['D','Domingo']]){const ab=e('abbr','',short);ab.title=long;grid.append(ab)}for(let i=0;i<(current.getUTCDay()+6)%7;i++)grid.append(e('span'));for(let d=current;d<month(current,1);d=add(d,1)){const x=button(String(d.getUTCDate()),'nzer-cal-day',dayLong.format(d));x.disabled=!allowed(d);x.setAttribute('aria-pressed',String(+chosen===+d));x.addEventListener('click',()=>{chosen=d;selected=null;drawSlots();drawCalendar(iso(d))});grid.append(x);if(focusDate===iso(d))x.focus({preventScroll:true})}}
