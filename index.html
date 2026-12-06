@@ -85,7 +85,20 @@ html:has(#nzer-ingreso-2027[open]){overflow:hidden}
 .care-form-institucional .care-form-submit{min-height:48px;padding:.62rem .85rem;display:flex;align-items:center;justify-content:center;gap:.58rem;border:1px solid #2d5038;border-radius:.5rem;background:#2d5038;color:white;font:850 .98rem Nunito,system-ui,sans-serif;cursor:pointer}
 .care-form-institucional .care-form-submit:hover{background:#22412c}
 @media(max-width:540px){.care-form-institucional .care-form{grid-template-columns:1fr;gap:.66rem}.care-form-institucional .care-form-intro{padding:.8rem 0 .78rem}}
-</style><style>#care-form-dialog.care-form-privado{padding:clamp(.65rem,2vw,1.05rem);width:min(calc(100% - 1rem),660px)}.care-form-privado .care-form-top{padding:.1rem .35rem .45rem}.care-form-privado iframe{display:block;width:100%;height:clamp(270px,calc(100dvh - 9.7rem),680px);border:0;background:#fff}.care-form-privado .care-form-alternativa{margin:.4rem .35rem 0;font-size:.8rem;text-align:center}.care-form-alternativa a{color:#294632;text-underline-offset:.18em}.care-form-alternativa a:focus-visible{outline:2px solid #47674c;outline-offset:3px}</style></head>
+</style><style>#care-form-dialog.care-form-privado{padding:clamp(.65rem,2vw,1.05rem);width:min(calc(100% - 1rem),660px)}.care-form-privado .care-form-top{padding:.1rem .35rem .45rem}.care-form-privado iframe{display:block;width:100%;height:clamp(270px,calc(100dvh - 9.7rem),680px);border:0;background:#fff}.care-form-privado .care-form-alternativa{margin:.4rem .35rem 0;font-size:.8rem;text-align:center}.care-form-alternativa a{color:#294632;text-underline-offset:.18em}.care-form-alternativa a:focus-visible{outline:2px solid #47674c;outline-offset:3px}</style><style id="nzer-agenda-expres-ui">html:has(#nzer-agenda-expres[open]){overflow:hidden;scrollbar-gutter:stable}
+#nzer-agenda-expres{box-sizing:border-box;width:min(calc(100% - 1.15rem),850px);max-width:none;max-height:calc(100dvh - 1.15rem);overflow:auto;overscroll-behavior:contain;border:1px solid #dae5d8;border-top:4px solid #607958;border-radius:16px;background:#fff;color:#253129;padding:0;box-shadow:0 25px 75px #132f2160}
+#nzer-agenda-expres[open]{animation:nzer-agenda-in .2s ease-out}
+#nzer-agenda-expres::backdrop{background:#23322766;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.nzer-agenda-expres-top{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #dfe7dd;display:flex;justify-content:space-between;align-items:center;padding:.55rem clamp(.85rem,3vw,1.45rem)}
+.nzer-agenda-expres-top .nzer-wordmark{display:block;width:104px;height:42px;aspect-ratio:auto;background-size:contain;background-position:left center}
+.nzer-agenda-expres-close{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d8e1d6;border-radius:.55rem;background:#f7faf7;color:#2d5038;cursor:pointer}
+.nzer-agenda-expres-close:focus-visible{outline:2px solid #47674c;outline-offset:2px}
+#nzer-agenda-expres #agenda-visita{box-sizing:border-box;width:auto;max-width:none;margin:0;padding:clamp(.9rem,3vw,1.5rem)}
+#nzer-agenda-expres .nzer-agenda-head{margin:0 0 1rem}
+#nzer-agenda-expres .nzer-agenda-head h2{font-size:clamp(1.42rem,5vw,2rem);line-height:1.12}
+#nzer-agenda-expres .nzer-agenda-panel{margin:0}
+@keyframes nzer-agenda-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#nzer-agenda-expres[open]{animation:none}}</style></head>
 <body id="inicio">
 <div id="nzer-intro" class="nzer-intro" hidden aria-hidden="true">
   <div class="nzer-intro__center">
@@ -158,22 +171,52 @@ document.addEventListener('visibilitychange',update);document.addEventListener('
 <iframe id="nzer-solicitud-privada" title="Formulario de solicitud de información de NZER Care 2027" data-src="https://docs.google.com/forms/d/e/1FAIpQLSdTqqyd4ZNw9-UpA9-V-Fkb0oAnkvYr5GAePzPrkOfd54jH5g/viewform?embedded=true&amp;hl=es" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <p class="care-form-alternativa"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdTqqyd4ZNw9-UpA9-V-Fkb0oAnkvYr5GAePzPrkOfd54jH5g/viewform?hl=es" target="_blank" rel="noopener noreferrer">¿No carga? Abre el formulario en otra pestaña <span aria-hidden="true">↗</span></a></p>
 </dialog><script>(()=>{const dialog=document.getElementById('care-form-dialog'),form=document.getElementById('nzer-solicitud-privada');if(!dialog||!form)return;let trigger=null;const signal=()=>document.dispatchEvent(new Event('nzer-care-form-toggle'));for(const a of document.querySelectorAll('[data-care-register]'))a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(typeof dialog.showModal!=='function'){location.assign(document.querySelector('.care-form-alternativa a').href);return}const promo=a.closest('#nzer-ingreso-2027');if(promo?.open){promo.close();trigger=document.querySelector('.site-header .brand')}else trigger=a;if(!form.hasAttribute('src'))form.src=form.dataset.src;dialog.showModal();signal()});dialog.querySelector('.care-form-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});dialog.addEventListener('close',()=>{signal();trigger?.focus({preventScroll:true})});})();</script><dialog class="nzer-ingreso-dialog" id="nzer-ingreso-2027" aria-labelledby="nzer-ingreso-title" aria-describedby="nzer-ingreso-copy"><div class="nzer-ingreso-card"><button type="button" class="nzer-ingreso-close" aria-label="Cerrar anuncio" autofocus>×</button><p class="nzer-ingreso-kicker">NZER Care <span aria-hidden="true">·</span> Ingreso 2027</p><h2 id="nzer-ingreso-title">Tu peque crece <span>jugando</span></h2><p id="nzer-ingreso-copy">Guardería y desarrollo infantil con acompañamiento cercano, en Cruce La Joya.</p><button type="button" class="nzer-ingreso-cta" data-care-register aria-haspopup="dialog" aria-controls="care-form-dialog">Consulta por un cupo <span aria-hidden="true">→</span></button></div></dialog>
-<script>(()=>{const promo=document.getElementById('nzer-ingreso-2027');if(!promo||typeof promo.showModal!=='function')return;const key='nzer-ingreso-2027-v1',signal=()=>document.dispatchEvent(new Event('nzer-care-form-toggle'));let seen=false;const show=()=>{if(seen||location.hash||document.hidden||document.querySelector('dialog[open]'))return;try{if(sessionStorage.getItem(key))return}catch{}seen=true;promo.showModal();try{sessionStorage.setItem(key,'1')}catch{}signal()};promo.querySelector('.nzer-ingreso-close').addEventListener('click',()=>promo.close());promo.addEventListener('click',e=>{if(e.target!==promo)return;const r=promo.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)promo.close()});promo.addEventListener('close',signal);let ready=false;setTimeout(()=>{ready=true;show()},20500);document.addEventListener('visibilitychange',()=>{if(ready)show()})})();</script><script>(()=>{const panel=document.querySelector('#nzer-agenda-panel'),grid=document.querySelector('#nzer-cal-grid'),turnos=document.querySelector('#nzer-turnos'),prev=document.querySelector('#nzer-cal-prev'),next=document.querySelector('#nzer-cal-next'),monthLabel=document.querySelector('#nzer-cal-month'),out=document.querySelector('#nzer-turno-feedback'),send=document.querySelector('#nzer-agenda-send');if(!panel)return;
+<script>(()=>{const promo=document.getElementById('nzer-ingreso-2027');if(!promo||typeof promo.showModal!=='function')return;const key='nzer-ingreso-2027-v1',signal=()=>document.dispatchEvent(new Event('nzer-care-form-toggle'));let seen=false;const show=()=>{if(seen||location.hash||document.hidden||document.querySelector('dialog[open]'))return;try{if(sessionStorage.getItem(key))return}catch{}seen=true;promo.showModal();try{sessionStorage.setItem(key,'1')}catch{}signal()};promo.querySelector('.nzer-ingreso-close').addEventListener('click',()=>promo.close());promo.addEventListener('click',e=>{if(e.target!==promo)return;const r=promo.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)promo.close()});promo.addEventListener('close',signal);let ready=false;setTimeout(()=>{ready=true;show()},20500);document.addEventListener('visibilitychange',()=>{if(ready)show()})})();</script><dialog id="nzer-agenda-expres" class="nzer-agenda-expres" aria-labelledby="nzer-visita-title"><div class="nzer-agenda-expres-top"><span class="nzer-wordmark" role="img" aria-label="Nzer, Centro de Desarrollo Infantil"></span><button type="button" class="nzer-agenda-expres-close" aria-label="Cerrar agenda" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="nzer-agenda-expres-body"></div></dialog><script>(()=>{const panel=document.querySelector('#nzer-agenda-panel'),grid=document.querySelector('#nzer-cal-grid'),turnos=document.querySelector('#nzer-turnos'),prev=document.querySelector('#nzer-cal-prev'),next=document.querySelector('#nzer-cal-next'),monthLabel=document.querySelector('#nzer-cal-month'),out=document.querySelector('#nzer-turno-feedback'),send=document.querySelector('#nzer-agenda-send');if(!panel)return;
 const today=new Date(new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())+'T00:00:00Z'),add=(d,n)=>new Date(+d+n*86400000),last=add(today,90),month=(d,n=0)=>new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1)),iso=d=>d.toISOString().slice(0,10),fmt=opts=>new Intl.DateTimeFormat('es-PE',{timeZone:'UTC',...opts}),dayLong=fmt({dateStyle:'full'}),weekday=fmt({weekday:'short'}),monthLong=fmt({month:'long',year:'numeric'}),times=[['09:00','9:00 a. m.'],['10:30','10:30 a. m.'],['11:30','11:30 a. m.']];
 const allowed=d=>d>today&&d<=last&&d.getUTCDay()>=1&&d.getUTCDay()<=5;
 let chosen=add(today,1);while(!allowed(chosen))chosen=add(chosen,1);let current=month(chosen),selected=null,expres=false;
-const agendaTitle=document.querySelector('#nzer-visita-title'), agendaCopy=document.querySelector('.nzer-agenda-head > p:last-child');
-const originalTitle=agendaTitle.textContent, originalCopy=agendaCopy.textContent;
-document.querySelectorAll('a[href="#agenda-visita"]').forEach(a=>a.addEventListener('click',event=>{
-  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-  const nextMode=a.hasAttribute('data-agenda-expres');
+const agendaSection=document.querySelector('#agenda-visita'),agendaTitle=document.querySelector('#nzer-visita-title'),agendaCopy=document.querySelector('.nzer-agenda-head > p:last-child'),expressDialog=document.querySelector('#nzer-agenda-expres'),expressContent=expressDialog.querySelector('.nzer-agenda-expres-body');
+const originalTitle=agendaTitle.textContent, originalCopy=agendaCopy.textContent,home=document.createComment('original agenda location');
+agendaSection.before(home);
+let agendaTrigger=null, originalCalendar=null;
+function useAgendaMode(nextMode){
   if(nextMode===expres)return;
   expres=nextMode;
   agendaTitle.textContent=expres?'Agenda tu hora de Guardería Exprés':originalTitle;
-  agendaCopy.textContent=expres?'Elige un horario para consultar por el cuidado por horas.':originalCopy;
+  agendaCopy.textContent=expres?'Elige el día y la hora que prefieres. NZER te confirmará la disponibilidad.':originalCopy;
   selected=null;
   drawSlots();
+}
+const expressButton=document.querySelector('[data-agenda-expres]');
+if(typeof expressDialog.showModal==='function'){
+  expressButton.setAttribute('aria-haspopup','dialog');
+  expressButton.setAttribute('aria-controls',expressDialog.id);
+}
+document.querySelectorAll('a[href="#agenda-visita"]').forEach(a=>a.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  const nextMode=a.hasAttribute('data-agenda-expres');
+  if(!nextMode||typeof expressDialog.showModal!=='function'){useAgendaMode(nextMode);return}
+  event.preventDefault();
+  if(expressDialog.open)return;
+  agendaTrigger=a;
+  originalCalendar={chosen,current,selected};
+  useAgendaMode(true);
+  expressContent.append(agendaSection);
+  expressDialog.showModal();
+  expressDialog.scrollTop=0;
 }));
+expressDialog.querySelector('.nzer-agenda-expres-close').addEventListener('click',()=>expressDialog.close());
+expressDialog.addEventListener('click',event=>{
+  if(event.target!==expressDialog)return;
+  const r=expressDialog.getBoundingClientRect();
+  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)expressDialog.close();
+});
+expressDialog.addEventListener('close',()=>{
+  home.after(agendaSection);
+  useAgendaMode(false);
+  if(originalCalendar){({chosen,current,selected}=originalCalendar);originalCalendar=null;drawCalendar();drawSlots()}
+  agendaTrigger?.focus({preventScroll:true});
+});
 const e=(tag,cls,label)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(label)node.textContent=label;return node};const button=(label,cls,name)=>{const x=e('button',cls,label);x.type='button';if(name)x.setAttribute('aria-label',name);return x};
 function drawCalendar(focusDate){grid.replaceChildren();monthLabel.textContent=monthLong.format(current);prev.disabled=month(current,-1)<month(today);next.disabled=month(current,1)>month(last);for(const [short,long] of [['L','Lunes'],['M','Martes'],['M','Miércoles'],['J','Jueves'],['V','Viernes'],['S','Sábado'],['D','Domingo']]){const ab=e('abbr','',short);ab.title=long;grid.append(ab)}for(let i=0;i<(current.getUTCDay()+6)%7;i++)grid.append(e('span'));for(let d=current;d<month(current,1);d=add(d,1)){const x=button(String(d.getUTCDate()),'nzer-cal-day',dayLong.format(d));x.disabled=!allowed(d);x.setAttribute('aria-pressed',String(+chosen===+d));x.addEventListener('click',()=>{chosen=d;selected=null;drawSlots();drawCalendar(iso(d))});grid.append(x);if(focusDate===iso(d))x.focus({preventScroll:true})}}
 function drawSlots(){turnos.replaceChildren();send.hidden=!selected;if(!selected){send.removeAttribute('href');out.textContent='Horarios sugeridos. NZER te confirma la disponibilidad por WhatsApp.'}
