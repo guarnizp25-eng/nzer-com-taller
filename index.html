@@ -199,7 +199,7 @@ document.querySelectorAll('a[href="#agenda-visita"]').forEach(a=>a.addEventListe
   event.preventDefault();
   if(expressDialog.open)return;
   agendaTrigger=a;
-  originalCalendar={chosen,current,selected};
+  originalCalendar={chosen,current,selected,href:send.getAttribute('href'),feedback:out.textContent};
   useAgendaMode(true);
   expressContent.append(agendaSection);
   expressDialog.showModal();
@@ -214,7 +214,7 @@ expressDialog.addEventListener('click',event=>{
 expressDialog.addEventListener('close',()=>{
   home.after(agendaSection);
   useAgendaMode(false);
-  if(originalCalendar){({chosen,current,selected}=originalCalendar);originalCalendar=null;drawCalendar();drawSlots()}
+  if(originalCalendar){({chosen,current,selected}=originalCalendar);drawCalendar();drawSlots();if(selected&&originalCalendar.href){send.setAttribute('href',originalCalendar.href);out.textContent=originalCalendar.feedback}originalCalendar=null}
   agendaTrigger?.focus({preventScroll:true});
 });
 const e=(tag,cls,label)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(label)node.textContent=label;return node};const button=(label,cls,name)=>{const x=e('button',cls,label);x.type='button';if(name)x.setAttribute('aria-label',name);return x};
