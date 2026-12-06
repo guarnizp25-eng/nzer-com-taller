@@ -3,9 +3,9 @@
 .nzer-intro[hidden]{display:none}
 .nzer-intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#f0f6ec 0%,#fff 66%);color:#4b3023;text-align:center;padding:1.25rem;animation:nzer-intro-out 5s ease both}
 .nzer-intro__center{display:grid;justify-items:center;gap:1.05rem;animation:nzer-intro-in .52s cubic-bezier(.2,.75,.32,1) both}
-.nzer-intro__mark{position:relative;isolation:isolate;display:grid;place-items:center;width:clamp(7.5rem,27vw,10.5rem);aspect-ratio:1}
+.nzer-intro__mark{position:relative;isolation:isolate;display:grid;place-items:center;width:clamp(12.25rem,60vw,19rem);aspect-ratio:1.55}
 .nzer-intro__mark::before{content:"";position:absolute;inset:-12%;z-index:-1;border-radius:50%;background:radial-gradient(circle,#d5e5ca 0%,#e9f2e3 36%,transparent 69%);animation:nzer-intro-halo 1.3s ease both}
-.nzer-intro__mark img{display:block;width:74%;height:auto;filter:drop-shadow(0 .3rem .55rem #4b302328)}
+.nzer-intro__mark .nzer-wordmark{width:78%;filter:drop-shadow(0 .3rem .55rem #4b302328)}
 .nzer-intro__text{font:850 clamp(1.35rem,5vw,2.05rem)/1.15 Nunito,system-ui,sans-serif;letter-spacing:-.025em}
 .nzer-intro__spark{position:absolute;top:var(--y);left:var(--x);width:var(--s);aspect-ratio:1;background:var(--c);clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);animation:nzer-intro-spark 1.18s var(--d) ease-out 3 both}
 @keyframes nzer-intro-in{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -62,11 +62,11 @@ html:has(#nzer-ingreso-2027[open]){overflow:hidden}
 <div id="nzer-intro" class="nzer-intro" hidden aria-hidden="true">
   <div class="nzer-intro__center">
     <div class="nzer-intro__mark">
-      <img src="./nzer-nz-transparente.svg" alt="" width="124" height="124">
-      <span class="nzer-intro__spark" style="--x:8%;--y:20%;--s:15%;--c:#97af83;--d:.18s"></span>
-      <span class="nzer-intro__spark" style="--x:83%;--y:8%;--s:14%;--c:#e19b72;--d:.30s"></span>
-      <span class="nzer-intro__spark" style="--x:87%;--y:72%;--s:10%;--c:#97af83;--d:.42s"></span>
-      <span class="nzer-intro__spark" style="--x:1%;--y:65%;--s:8%;--c:#e19b72;--d:.34s"></span>
+      <span class="nzer-wordmark" aria-hidden="true"></span>
+      <span class="nzer-intro__spark" style="--x:4%;--y:13%;--s:9%;--c:#97af83;--d:.18s"></span>
+      <span class="nzer-intro__spark" style="--x:87%;--y:8%;--s:9%;--c:#e19b72;--d:.30s"></span>
+      <span class="nzer-intro__spark" style="--x:90%;--y:73%;--s:6%;--c:#97af83;--d:.42s"></span>
+      <span class="nzer-intro__spark" style="--x:2%;--y:68%;--s:5%;--c:#e19b72;--d:.34s"></span>
     </div>
     <strong class="nzer-intro__text">Bienvenidos a NZER Kids</strong>
   </div>
