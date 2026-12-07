@@ -1,15 +1,27 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="google-site-verification" content="TVlp8cHiv5YMtrXhPCbk8zu3aDIjzqLDJ5dHuQv9vyE" /><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action https://script.google.com https://script.googleusercontent.com; upgrade-insecure-requests"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFFFFF"><title>NZER Kids | Guardería por hora en La Joya, Arequipa</title><link rel="icon" type="image/svg+xml" sizes="any" href="./nzer-nz-transparente.svg?v=oficial"><style id="nzer-intro-style">
 .nzer-intro[hidden]{display:none}
-.nzer-intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;pointer-events:none;background:linear-gradient(145deg,#fff 0%,#f8fbf7 26%,#eef5eb 51%,#f7faf6 77%,#fff 100%);color:#4b3023;text-align:center;padding:1.25rem;animation:nzer-intro-out 5s ease both}
-.nzer-intro__center{position:relative;top:clamp(-36px,-4vh,-12px);display:grid;justify-items:center;padding-block-end:calc(1.05rem + clamp(1.5525rem,5.75vw,2.3575rem));mix-blend-mode:multiply;animation:nzer-intro-in .52s cubic-bezier(.2,.75,.32,1) both}
+.nzer-intro{position:fixed;inset:0;z-index:2147483000;display:block;overflow:hidden;pointer-events:none;background:linear-gradient(145deg,#fff 0%,#f8fbf7 26%,#eef5eb 51%,#f7faf6 77%,#fff 100%);color:#4b3023;text-align:center;padding:1.25rem;animation:nzer-intro-out 5s ease both}
+.nzer-intro__center{position:absolute;left:50%;top:calc(50% - clamp(29px,6vh,66px));top:calc(50svh - clamp(29px,6svh,66px));transform:translate(-50%,-50%);display:block;mix-blend-mode:multiply;animation:nzer-intro-in .44s ease-out both}
 .nzer-intro__mark{position:relative;isolation:isolate;display:grid;place-items:center;width:clamp(12.25rem,60vw,19rem);aspect-ratio:1.55}
 .nzer-intro__mark .nzer-wordmark{grid-area:1/1;width:78%;mix-blend-mode:multiply}
 .nzer-intro__mark .nzer-intro__ray{z-index:1;mix-blend-mode:normal;filter:url(#nzer-ray-tint);clip-path:inset(0 0 21% 0);mask:linear-gradient(112deg,transparent 37%,#0005 45%,#000 50%,#0007 55%,transparent 63%) 100% 0/270% 100% no-repeat;animation:nzer-intro-sweep 2.65s .55s ease-in-out both}
 @keyframes nzer-intro-sweep{from{mask-position:100% 0}to{mask-position:0% 0}}
-@keyframes nzer-intro-in{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nzer-intro-in{from{opacity:0}to{opacity:1}}
 @keyframes nzer-intro-out{0%,93%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.nzer-intro{display:none}}
+
+@media(prefers-reduced-motion:no-preference){
+body.nzer-navidad #nzer-intro:not([hidden]) .nz-hat{transform-origin:50% 87%;animation:nzer-gorro-acomodo .98s .31s cubic-bezier(.27,.68,.32,1) both}
+}
+@keyframes nzer-gorro-acomodo{
+0%{opacity:0;transform:translate(-5px,-22px) rotate(-14deg)}
+28%{opacity:1;transform:translate(1px,-6px) rotate(10deg)}
+46%{opacity:1;transform:translate(4px,0) rotate(12deg)}
+64%{opacity:1;transform:translate(-3px,-1px) rotate(-3deg)}
+81%{opacity:1;transform:translate(1px,0) rotate(7deg)}
+100%{opacity:1;transform:translate(0,0) rotate(4deg)}
+}
 </style><link rel="stylesheet" href="./portada-paleta.css"><style>
 .feature-grid{grid-template-columns:minmax(0,1fr)}
 @media(max-width:630px){
@@ -243,7 +255,7 @@ body:has(#nzer-intro[hidden]) .nz-festive-bulb{animation:nz-festive-light .48s e
     clearTimeout(timer);
     for(const type of events)window.removeEventListener(type,end,true);
   };
-  intro.addEventListener('animationend',e=>{if(e.target===intro)end()});
+  intro.addEventListener('animationend',e=>{if(e.target===intro&&e.animationName==='nzer-intro-out')end()});
   for(const type of events)window.addEventListener(type,end,{capture:true,passive:true});
   timer=setTimeout(end,5200);
 })();</script>
