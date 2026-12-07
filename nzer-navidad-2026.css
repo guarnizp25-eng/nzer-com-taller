@@ -41,4 +41,9 @@ body.nzer-navidad{--nz-pino:#0a3024;--nz-rojo:#a92833;--nz-oro:#ffcf78}
 @media(max-width:390px){.nz-navidad-layout{padding-top:.55rem}.nz-navidad-kicker{margin-bottom:.31rem}.nz-navidad-copy p:not(.nz-navidad-kicker){margin-block:.35rem}.nz-navidad-cta{min-height:41px}}
 @media(prefers-reduced-motion:reduce){.nz-navidad-cta{transition:none}}
 
-@media(max-width:680px){#nzer-banner-stage{min-height:260px}.nzer-navidad .site-header .nz-hat{width:24%;top:8%}}
+@media(max-width:680px){#nzer-banner-stage{min-height:260px}}
+
+/* Dejar espacio para apoyar el gorro encima de la N, sin cubrir la letra. */
+.nzer-navidad .site-header .top.wrap{padding-block-start:1.24rem}
+.nzer-navidad .site-header .nz-hat{width:19%;top:-34%;left:7%}
+@media(max-width:680px){.nzer-navidad .site-header .top.wrap{padding-block-start:1.15rem}.nzer-navidad .site-header .nz-hat{width:20%;top:-35%;left:7%}}
