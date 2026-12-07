@@ -84,8 +84,8 @@ function render(){
  const rate=date===today.iso?15:10;$('tier').textContent=date===today.iso?'Para hoy · S/15 por hora':'Con anticipación · S/10 por hora';$('cost').textContent=money(rate*hours);
  const now=new Date(), time=$('time').value,q=time?interpret(date,time,hours,now):null;
  const weekday=new Date(stamp(date)).getUTCDay();
- const configured=window.NZHours?.get('cuidado',date);
- $('opening').textContent=configured?(configured.length?window.NZHours.label(configured)+(configured.every(([,end])=>end<=1020)?' · Sin turno nocturno.':''):'Cerrado para guardería en la fecha elegida.'):weekday===6?'Sábado: atención nocturna desde las 6:30 p. m. · Cierre máximo: 10:00 p. m.':weekday===0?'Domingo: atención de día hasta las 5:00 p. m. y opción nocturna hasta las 10:00 p. m.':'Lunes a viernes: atención de día hasta las 5:00 p. m. · Sin turno nocturno.';
+ const configured=careSlots(date,weekday);
+ $('opening').textContent=configured.length?'Atención: '+period(configured):'Cerrado para guardería en la fecha elegida.';
  $('suggestions').replaceChildren();
  const options=suggested(date,hours,now);
  for(const t of options)choices($('suggestions'),fmt(Number(t.slice(0,2))*60+Number(t.slice(3))),time===t,()=>{$('time').value=t;render();$('suggestions').querySelector('[aria-pressed=true]')?.focus();},'hour');
@@ -151,6 +151,4 @@ $('contact').onsubmit=e=>{
  window.addEventListener('message',reply);const timer=setTimeout(()=>{close();$('sendError').textContent='No pudimos confirmar el envío. Puedes reintentar sin duplicar la solicitud.';},18000);try{form.submit();}catch{close();$('sendError').textContent='No se pudo iniciar el envío. Intenta otra vez.';}
 };
 render(); window.NZHours?.ready.then(ok=>{if(ok)render()});
-</script></body></html>  const configured=careSlots(date,weekday);
-  $('opening').textContent=configured.length?'Atención: '+period(configured):'Cerrado para guardería en la fecha elegida.';
-
+</script></body></html>
