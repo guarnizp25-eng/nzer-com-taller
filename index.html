@@ -137,20 +137,26 @@ html:has(#nzer-ingreso-2027[open]){overflow:hidden}
 }
 @media(max-width:920px){
 .site-header .nzer-main-nav{display:none}
-.site-header .nz-festive-copy--mobile{position:absolute;inset-block-start:27px;inset-inline:clamp(117px,32vw,152px) clamp(60px,16vw,110px)}
+.site-header .nz-festive-copy--mobile{display:flex;position:absolute;align-items:center;inset-block-start:50%;inset-inline:clamp(111px,31vw,152px) clamp(59px,15vw,98px);block-size:44px;translate:0 -50%;overflow:hidden;z-index:2}
+.site-header .nz-festive-copy--mobile .nz-festive-track{flex:0 0 100%}
+.site-header .nz-festive-copy--mobile .nz-festive-message{padding-inline:3px}
+.site-header .nz-festive-copy--mobile .nz-festive-message strong{font-size:clamp(.78rem,3.3vw,1.22rem)}
+.site-header .nz-festive-copy--mobile .nz-festive-message--0 strong{font-size:clamp(1rem,4.35vw,1.47rem)}
+.site-header .nz-festive-copy--mobile .nz-festive-message small{font-size:clamp(.57rem,2.2vw,.76rem)}
 .site-header .nz-festive-message strong{font-size:clamp(.77rem,3.37vw,1.3rem)}
 .site-header .nz-festive-message small{font-size:clamp(.60rem,2.4vw,.76rem)}
 }
 @media(min-width:741px) and (max-width:920px){
 .site-header .top.wrap{position:relative}
 .site-header .nzer-menu{display:block;position:absolute;right:0;top:12px}
-.site-header .nz-festive-copy--mobile{inset-block-start:18px}
+
 .site-header .nzer-menu nav{right:0;max-width:calc(100vw - 24px);overflow:auto}
 }
 @media(prefers-reduced-motion:no-preference){
 body:has(#nzer-intro[hidden]) .nz-festive-track{animation:nz-festive-slide 12s cubic-bezier(.42,0,.58,1) infinite}
 body:has(#nzer-intro[hidden]) .nz-festive-bulb{animation:nz-festive-light .48s ease-out var(--nz-on) both}
-.site-header:hover .nz-festive-track,.site-header:focus-within .nz-festive-track{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.site-header:hover .nz-festive-track{animation-play-state:paused}}
+.site-header:has(:focus-visible) .nz-festive-track{animation-play-state:paused}
 }
 
 .site-header .nz-festive-message--0 strong{font-size:clamp(1.15rem,1.9vw,1.75rem);line-height:1;letter-spacing:-.035em;color:#85273a;text-shadow:0 1px 0 #fff,0 1px 5px #a84d3525}
