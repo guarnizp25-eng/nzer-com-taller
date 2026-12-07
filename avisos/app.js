@@ -2,7 +2,9 @@
 const el=x=>document.getElementById(x), key='nzer-push-device';
 const ui={state:el('state'),result:el('result'),activate:el('activate'),test:el('test'),local:el('local'),off:el('off'),install:el('install')};
 const hash=new URLSearchParams(location.hash.slice(1));
-const code=hash.get('vincular')||'';
+const supplied=hash.get('vincular')||'';
+const code=/^[A-Za-z0-9_-]{43}$/.test(supplied)?supplied:'';
+let renew=!!code&&hash.get('renovar')==='1';
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 let config,reg,token,queuedInstall,busy=false;
 const say=m=>{ui.result.textContent=m};
@@ -16,7 +18,9 @@ async function api(path,data,device){
 async function session(){
  ui.activate.hidden=true;ui.test.hidden=true;ui.off.hidden=true;ui.local.hidden=!reg;
  let sub=reg?await reg.pushManager.getSubscription():null;
- if(token&&sub&&Notification.permission==='granted'){
+ if(renew&&config?.publicKey&&reg){
+   ui.state.textContent='Renueva el vínculo de este teléfono';ui.activate.textContent='Renovar vínculo de este teléfono';ui.activate.hidden=false;
+ }else if(token&&sub&&Notification.permission==='granted'){
    ui.state.textContent='Avisos activos en este teléfono';ui.test.hidden=false;ui.off.hidden=false;
  }else if(code&&config?.publicKey&&reg){
    ui.state.textContent='Teléfono sin vincular';ui.activate.hidden=false;
@@ -27,8 +31,10 @@ async function session(){
 async function act(cb){if(busy)return;busy=true;say('');for(const b of [ui.activate,ui.test,ui.local,ui.off])b.disabled=true;try{await cb();await session()}catch(e){say(e.message)}finally{busy=false;for(const b of [ui.activate,ui.test,ui.local,ui.off])b.disabled=false}}
 ui.activate.onclick=()=>act(async()=>{
  if(await Notification.requestPermission()!=='granted')throw Error('Permite las notificaciones de NZER en Chrome y vuelve a intentarlo.');
- const subscription=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(config.publicKey)});
- const out=await api('/pair',{code,subscription:subscription.toJSON()});token=out.device;localStorage.setItem(key,token);
+ let existing=await reg.pushManager.getSubscription();
+ if(renew&&existing){await existing.unsubscribe();existing=await reg.pushManager.getSubscription();}
+ const subscription=existing||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(config.publicKey)});
+ const out=await api('/pair',{code,subscription:subscription.toJSON()});token=out.device;localStorage.setItem(key,token);renew=false;
  say('Listo. Usa «Enviar aviso de prueba» para comprobar la notificación.');
 });
 ui.local.onclick=()=>act(async()=>{
