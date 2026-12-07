@@ -1,6 +1,6 @@
 'use strict';
 const el=x=>document.getElementById(x), key='nzer-push-device';
-const ui={state:el('state'),result:el('result'),activate:el('activate'),test:el('test'),off:el('off'),install:el('install')};
+const ui={state:el('state'),result:el('result'),activate:el('activate'),test:el('test'),local:el('local'),off:el('off'),install:el('install')};
 const hash=new URLSearchParams(location.hash.slice(1));
 const code=hash.get('vincular')||'';
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
@@ -14,7 +14,7 @@ async function api(path,data,device){
  return out;
 }
 async function session(){
- ui.activate.hidden=true;ui.test.hidden=true;ui.off.hidden=true;
+ ui.activate.hidden=true;ui.test.hidden=true;ui.off.hidden=true;ui.local.hidden=!reg;
  let sub=reg?await reg.pushManager.getSubscription():null;
  if(token&&sub&&Notification.permission==='granted'){
    ui.state.textContent='Avisos activos en este teléfono';ui.test.hidden=false;ui.off.hidden=false;
@@ -24,12 +24,19 @@ async function session(){
    ui.state.textContent='Abre tu enlace privado para vincular este teléfono.';
  }else ui.state.textContent='Vinculación aún no disponible';
 }
-async function act(cb){if(busy)return;busy=true;say('');for(const b of [ui.activate,ui.test,ui.off])b.disabled=true;try{await cb();await session()}catch(e){say(e.message)}finally{busy=false;for(const b of [ui.activate,ui.test,ui.off])b.disabled=false}}
+async function act(cb){if(busy)return;busy=true;say('');for(const b of [ui.activate,ui.test,ui.local,ui.off])b.disabled=true;try{await cb();await session()}catch(e){say(e.message)}finally{busy=false;for(const b of [ui.activate,ui.test,ui.local,ui.off])b.disabled=false}}
 ui.activate.onclick=()=>act(async()=>{
  if(await Notification.requestPermission()!=='granted')throw Error('Permite las notificaciones de NZER en Chrome y vuelve a intentarlo.');
  const subscription=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(config.publicKey)});
  const out=await api('/pair',{code,subscription:subscription.toJSON()});token=out.device;localStorage.setItem(key,token);
  say('Listo. Usa «Enviar aviso de prueba» para comprobar la notificación.');
+});
+ui.local.onclick=()=>act(async()=>{
+ const perm=Notification.permission==='default'?await Notification.requestPermission():Notification.permission;
+ if(perm!=='granted')throw Error('Chrome no tiene permiso para mostrar avisos de este sitio. Revisa Notificaciones en los ajustes del sitio nzerkids.com.');
+ const active=reg.active ? reg : await navigator.serviceWorker.ready;
+ await active.showNotification('NZER Avisos',{body:'Prueba local de Android',icon:'/avisos/icon-192.png',vibrate:[180,90,180],tag:'nzer-diagnostico-local',data:{test:true}});
+ say('Prueba local lista. Baja la barra de Android y busca «Prueba local de Android».');
 });
 ui.test.onclick=()=>act(async()=>{await api('/test',{},token);say('Aviso de prueba enviado. Revisa la barra de notificaciones.')});
 ui.off.onclick=()=>act(async()=>{await api('/unpair',{},token);const s=await reg.pushManager.getSubscription();if(s)await s.unsubscribe();localStorage.removeItem(key);token=null;say('Este teléfono ya no recibirá avisos.')});
