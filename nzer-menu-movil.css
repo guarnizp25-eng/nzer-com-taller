@@ -22,7 +22,7 @@
   .site-header .top.wrap:has(>.nzer-menu){position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);align-items:center;overflow:visible}
   .site-header .top.wrap>.nzer-main-nav{display:none}
   .site-header .top.wrap:has(>.nzer-menu)>.brand,.site-header .top.wrap:has(>.nzer-menu)>.nzer-brand-group{grid-area:1/1;justify-self:start;min-width:0}
-  .site-header .top.wrap>.nz-festive-copy--mobile{display:grid;grid-area:1/2;position:relative;inset:auto;width:100%;max-width:420px;justify-self:center}
+  .site-header .top.wrap>.nz-festive-copy--mobile{display:grid;grid-area:1/2;position:relative;inset:auto;width:100%;max-width:420px;justify-self:center;block-size:44px;overflow:hidden}
   .site-header .top.wrap>.nzer-menu{display:block;position:relative;grid-area:1/3;justify-self:end;line-height:1}
   .site-header .nzer-menu>summary{position:static;display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:10px}
   .site-header .nzer-menu>summary:hover{background:#eff4ec}
