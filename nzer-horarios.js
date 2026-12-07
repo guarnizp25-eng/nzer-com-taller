@@ -36,7 +36,7 @@
  const ready=fetch('/nzer-horarios.json',{cache:'no-cache',credentials:'omit'})
    .then(r=>{if(!r.ok)throw Error('horario');return r.json()})
    .then(x=>{if(x.version!==1||!['cuidado','visitas','play','care'].every(k=>Object.keys(x.weekly?.[k]??{}).length===7))return false;data=x;return true;}).catch(()=>false);
- window.NZHours={ready,get,label,fmt,hhmm,dateKey};
+ window.NZHours={ready,get,weekly:(k,d)=>data?.weekly?.[k]?.[d]??null,label,fmt,hhmm,dateKey};
  const render=()=>ready.then(ok=>{if(ok)updateUI()});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});else render();
 })();
