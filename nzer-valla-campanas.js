@@ -16,7 +16,7 @@
      if(current) choices[i].setAttribute('aria-current','true');
      else choices[i].removeAttribute('aria-current');
    });
-   credit.textContent=index===0?'Foto de NZER Care.':'Imagen ilustrativa.';
+   credit.textContent=slides[index].dataset.credit||'Imagen ilustrativa.';
    schedule();
  };
  const schedule=()=>{
