@@ -19,7 +19,7 @@ function canAutoplay(){return inView&&!document.hidden&&!dismissed&&!reducedMoti
 function retryQuiet(player){clearTimeout(player.retry);player.retry=setTimeout(()=>{
  if(frame!==player||player.playing||!player.pending||!wantsSound)return;
  player.fallback=true;send(player,'mute');send(player,'play');speakLabel();
-},1400);}
+},2400);}
 function play(manual=false){
  if(frame||document.hidden||(!manual&&!canAutoplay()))return;
  const p=cards[index],wrap=document.createElement('div'),video=document.createElement('iframe'),close=document.createElement('button'),gesture=document.createElement('div');
@@ -28,6 +28,7 @@ function play(manual=false){
  close.type='button';close.className='nztt-closePlayer';close.textContent='×';close.setAttribute('aria-label','Cerrar video y volver a la vista previa');close.onclick=()=>{dismissed=true;stop(true);};
  gesture.className='nztt-player-gesture';gesture.setAttribute('aria-hidden','true');gesture.onclick=()=>{
   if(!frame||frame.video!==video||performance.now()<skipUntil)return;
+  if(wantsSound&&(frame.fallback||frame.muted===true)){pickSound(true);return;}
   if(frame.playing){frame.pending=false;send(frame,'pause');}
   else{frame.pending=true;send(frame,'play');}
  };
@@ -44,6 +45,11 @@ function pickSound(enabled){
  speakLabel();
 }
 audio.onclick=()=>pickSound(!wantsSound||Boolean(frame?.fallback||frame?.muted));
+document.addEventListener('click',event=>{
+ if(!event.isTrusted||!inView||!wantsSound||!frame||!event.target.closest?.('#video-bloques')||event.target.closest?.('button,a,input,select,textarea,label,[role="button"]')||frame.wrap.contains(event.target))return;
+ if(!frame.fallback&&frame.muted!==true)return;
+ pickSound(true);
+},true);
 window.addEventListener('message',event=>{
  const p=frame,m=event.data;
  if(!p||event.origin!==tiktokOrigin||event.source!==p.video.contentWindow||!m||m['x-tiktok-player']!==true)return;
