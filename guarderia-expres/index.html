@@ -25,7 +25,7 @@
 <div class="layout"><div><section class="group"><h2>Elige tu día</h2><div id="dates" class="chips"></div><label class="date-alt" for="calendar">Otra fecha <input class="input" id="calendar" type="date"></label></section>
 <section class="group"><h2>Tiempo de cuidado</h2><div id="lengths" class="hours"></div></section>
 <section class="group"><h2>Horarios para la fecha elegida</h2><p class="booking-window" id="opening" aria-live="polite"></p><p class="fine">Para 1 hora, los últimos ingresos son a las 11:00 a. m. y 7:00 p. m., con recojo a las 12:00 p. m. y 8:00 p. m. El turno completo debe quedar dentro de un solo bloque.</p><div class="booking-suggestions" id="suggestions" aria-label="Horas sugeridas"></div><p id="noTurns" class="booking-no-turns" hidden><span id="noTurnsCopy" role="status"></span> <button type="button" id="nextTurn">Ver otra fecha</button></p><div class="time-row"><label for="time">¿Prefieres otra hora?<span>Por ejemplo, 10:40 a. m.</span></label><input class="input" id="time" type="time" step="60" aria-describedby="restriction error"></div><div id="restriction" class="booking-restriction" role="status"></div><p id="quote" class="quote"></p><p id="error" class="error" role="status"></p></section></div>
-<aside class="card"><h2>Tu reserva</h2><p class="tier" id="tier"></p><div class="total"><span>Total</span><strong id="cost">—</strong></div><button class="primary" id="go" disabled>Continuar</button><p class="fine">Hasta 1 hora: S/15. Dos horas: S/30. Tres horas: S/40. Te confirmaremos el horario por WhatsApp.</p></aside></div></div>
+<aside class="card"><h2>Tu reserva</h2><p class="tier" id="tier"></p><div class="total"><span>Total</span><strong id="cost">—</strong></div><button class="primary" id="go" disabled>Continuar</button><p class="fine">1 hora: S/15. 2 horas: S/30. 3 horas: S/40. Si recoges antes, el precio no cambia. Te confirmaremos el horario por WhatsApp.</p></aside></div></div>
 <div class="review" id="review" hidden><h1 class="review-title" id="reviewTitle" tabindex="-1">Revisa tu reserva</h1>
 <div class="layout"><div class="ticket"><div class="ticket-head"><h2 id="ticketDate"></h2><button class="edit-slot" id="back" type="button"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6 4 4m-8.5 7.5-4.8 1.1 1.1-4.8L16.2 3.4a1.7 1.7 0 0 1 2.4 0l2 2a1.7 1.7 0 0 1 0 2.4Z"/></svg></span>Editar horario</button></div><div class="ticket-body"><div class="route"><div><small>Inicio</small><span id="ticketStart"></span></div><div class="route-icon" aria-hidden="true"></div><div><small>Recojo</small><span id="ticketEnd"></span></div></div><p id="ticketDuration"></p></div><div class="total"><span>Total</span><strong id="ticketCost"></strong></div></div>
 <div class="card" id="contactCard"><form class="form" id="contact" method="post"><label for="adult">Nombre del apoderado</label><input class="input" id="adult" name="adult" autocomplete="name" minlength="2" maxlength="80" required><label for="phone">Celular de contacto</label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="16" required><label class="trap" aria-hidden="true">No completar <input name="website" tabindex="-1" autocomplete="off"></label><p class="fine">NZER guarda estos datos para gestionar tu solicitud y contactarte. No se cobra al enviar. <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</p><label class="nz-terms-check"><input type="checkbox" name="aceptaTerminos" required><span>He leído y acepto los <a href="/terminos/" target="_blank" rel="noopener noreferrer">términos de la solicitud</a>.</span></label><button type="submit" class="primary booking-send" id="send"><span class="booking-send__spinner" id="sendSpinner" aria-hidden="true" hidden></span><span id="sendLabel">Solicitar reserva</span></button><p class="error" id="sendError" role="status"></p></form><p id="demoNotice" class="fine" hidden>Vista de prueba: no se guardan ni se envían datos.</p>
@@ -46,8 +46,8 @@ function peruClock(now){
   const iso=m.year+'-'+m.month+'-'+m.day;
   return {iso,day:Date.parse(iso+'T00:00:00Z'),minute:+m.hour*60+(+m.minute)};
 }
-const durations=[0.25,0.5,0.75,1,2,3];
-const durationLabel=h=>h<1?60*h+' min':h===1?'1 hora':h+' horas';
+const durations=[1,2,3];
+const durationLabel=h=>h===1?'1 hora':h+' horas';
 function carePrice(hours){return Math.min(Math.max(1,hours),2)*15+Math.max(0,hours-2)*10;}
 function interpret(date,time,hours,now=new Date()){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!durations.includes(hours))return {error:'Revisa la fecha, la hora y la duración.'};
@@ -110,7 +110,7 @@ function render(){
   b.setAttribute('aria-label',full.format(t));const n=document.createElement('small');n.textContent=new Date(t).getUTCDate()+'/'+(new Date(t).getUTCMonth()+1);b.append(n);
  }
  $('lengths').replaceChildren();for(const h of durations)choices($('lengths'),durationLabel(h),hours===h,()=>{hours=h;render();$('lengths').querySelector('[aria-pressed=true]').focus();},'hour');
- $('tier').textContent=hours>2?'2 horas × S/15 + 1 hora × S/10':hours===2?'2 horas × S/15':'Hasta 1 hora · S/15';$('cost').textContent=money(carePrice(hours));
+ $('tier').textContent=hours>2?'2 horas × S/15 + 1 hora × S/10':hours===2?'2 horas × S/15':'1 hora · S/15';$('cost').textContent=money(carePrice(hours));
  const now=new Date(), time=$('time').value,q=time?interpret(date,time,hours,now):null;
  const weekday=new Date(stamp(date)).getUTCDay();
  const configured=careSlots(date,weekday);
