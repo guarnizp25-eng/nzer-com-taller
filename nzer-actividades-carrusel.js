@@ -80,28 +80,38 @@ function select(n){const prior=index,target=wrap(n);if(prior!==target){stop(fals
 $('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1);
 area.addEventListener('keydown',e=>{if(e.key==='Escape'&&frame){dismissed=true;stop(true);return;}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1));(frame?.wrap.querySelector('button')||cards[index].button).focus({preventScroll:true});}});
 let touch=null;
+function swipeAxis(dx,dy){
+ const x=Math.abs(dx),y=Math.abs(dy);
+ if(x>=6&&x>y*1.12)return 'x';
+ if(y>=7&&y>x*1.05)return 'y';
+ if(Math.max(x,y)>=17)return x>y?'x':'y';
+ return null;
+}
 area.addEventListener('touchstart',e=>{
  if(e.touches.length!==1){finishTouch(e,true);return;}
- const t=e.touches[0];touch={id:t.identifier,x:t.clientX,y:t.clientY,mode:null};
+ const t=e.touches[0];touch={id:t.identifier,x:t.clientX,y:t.clientY,mode:null,started:performance.now()};
 },{passive:true});
 area.addEventListener('touchmove',e=>{
  if(!touch||e.touches.length!==1)return;
  const t=e.touches[0];if(t.identifier!==touch.id)return;
  const dx=t.clientX-touch.x,dy=t.clientY-touch.y;
- if(!touch.mode&&Math.max(Math.abs(dx),Math.abs(dy))>8)touch.mode=Math.abs(dx)>Math.abs(dy)*1.16?'x':'y';
+ if(!touch.mode)touch.mode=swipeAxis(dx,dy);
  if(touch.mode!=='x')return;
  if(e.cancelable)e.preventDefault();area.classList.add('nztt-dragging');
- layout(Math.max(-.97,Math.min(.97,dx/Math.max(54,area.getBoundingClientRect().width*.13))));
+ layout(Math.max(-.97,Math.min(.97,dx/Math.max(35,area.getBoundingClientRect().width*.1))));
 },{passive:false});
 function finishTouch(e,cancel=false){
- if(!touch)return;const saved=touch;touch=null;
- if(saved.mode!=='x')return;
+ if(!touch)return;
+ const saved=touch,t=Array.from(e.changedTouches||[]).find(t=>t.identifier===saved.id);
+ if(!t&&!cancel)return;
+ touch=null;
+ const dx=t?t.clientX-saved.x:0,dy=t?t.clientY-saved.y:0;
+ if((saved.mode||swipeAxis(dx,dy))!=='x')return;
  area.classList.remove('nztt-dragging');skipUntil=performance.now()+320;
- const t=Array.from(e.changedTouches||[]).find(t=>t.identifier===saved.id);
- const dx=t?t.clientX-saved.x:0;
- if(!cancel&&Math.abs(dx)>=32)select(index+(dx<0?1:-1));else layout();
+ const minimum=performance.now()-saved.started<220?14:19;
+ if(!cancel&&Math.abs(dx)>=minimum&&Math.abs(dx)>Math.abs(dy))select(index+(dx<0?1:-1));else layout();
 }
-area.addEventListener('touchend',finishTouch,{passive:true});
+area.addEventListener('touchend',e=>finishTouch(e),{passive:true});
 area.addEventListener('touchcancel',e=>finishTouch(e,true),{passive:true});
 area.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||!e.isPrimary||e.button!==0)return;start={id:e.pointerId,x:e.clientX,y:e.clientY};moved=false;});
 area.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start.id)return;let dx=e.clientX-start.x,dy=e.clientY-start.y;if(!moved&&(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.25))return;if(!moved){moved=true;area.classList.add('nztt-dragging');area.setPointerCapture(e.pointerId);}const a=area.getBoundingClientRect().width;layout(Math.max(-.9,Math.min(.9,dx/Math.max(57,a*.13))));});
