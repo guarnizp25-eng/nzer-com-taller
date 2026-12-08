@@ -25,7 +25,7 @@
 <div class="layout"><div><section class="group"><h2>Elige tu día</h2><div id="dates" class="chips"></div><label class="date-alt" for="calendar">Otra fecha <input class="input" id="calendar" type="date"></label></section>
 <section class="group"><h2>Tiempo de cuidado</h2><div id="lengths" class="hours"></div></section>
 <section class="group"><h2>Horarios para la fecha elegida</h2><p class="booking-window" id="opening" aria-live="polite"></p><p class="fine">Elige un horario del calendario y envía tu solicitud. NZER te escribirá por WhatsApp para coordinar la cita.</p><div class="booking-suggestions" id="suggestions" aria-label="Horas sugeridas"></div><p id="noTurns" class="booking-no-turns" hidden><span id="noTurnsCopy" role="status"></span> <button type="button" id="nextTurn">Ver otra fecha</button></p><div class="time-row"><label for="time">¿Prefieres otra hora?<span>Por ejemplo, 2:40 p. m.</span></label><input class="input" id="time" type="time" step="60" aria-describedby="restriction error"></div><div id="restriction" class="booking-restriction" role="status"></div><p id="quote" class="quote"></p><p id="error" class="error" role="status"></p></section></div>
-<aside class="card"><h2>Tu reserva</h2><p class="tier" id="tier"></p><div class="total"><span>Total</span><strong id="cost">—</strong></div><button class="primary" id="go" disabled>Continuar</button><p class="fine">Hoy: S/15 por hora. Desde mañana: S/10 por hora. Te confirmaremos el horario por WhatsApp.</p></aside></div></div>
+<aside class="card"><h2>Tu reserva</h2><p class="tier" id="tier"></p><div class="total"><span>Total</span><strong id="cost">—</strong></div><button class="primary" id="go" disabled>Continuar</button><p class="fine">Las primeras 2 horas cuestan S/15 cada una. Desde la tercera, cada hora cuesta S/10. Te confirmaremos el horario por WhatsApp.</p></aside></div></div>
 <div class="review" id="review" hidden><h1 class="review-title" id="reviewTitle" tabindex="-1">Revisa tu reserva</h1>
 <div class="layout"><div class="ticket"><div class="ticket-head"><h2 id="ticketDate"></h2><button class="edit-slot" id="back" type="button"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6 4 4m-8.5 7.5-4.8 1.1 1.1-4.8L16.2 3.4a1.7 1.7 0 0 1 2.4 0l2 2a1.7 1.7 0 0 1 0 2.4Z"/></svg></span>Editar horario</button></div><div class="ticket-body"><div class="route"><div><small>Inicio</small><span id="ticketStart"></span></div><div class="route-icon" aria-hidden="true"></div><div><small>Recojo</small><span id="ticketEnd"></span></div></div><p id="ticketDuration"></p></div><div class="total"><span>Total</span><strong id="ticketCost"></strong></div></div>
 <div class="card" id="contactCard"><form class="form" id="contact" method="post"><label for="adult">Nombre del apoderado</label><input class="input" id="adult" name="adult" autocomplete="name" minlength="2" maxlength="80" required><label for="phone">Celular de contacto</label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="16" required><label class="trap" aria-hidden="true">No completar <input name="website" tabindex="-1" autocomplete="off"></label><p class="fine">NZER guarda estos datos para gestionar tu solicitud y contactarte. No se cobra al enviar. <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</p><label class="nz-terms-check"><input type="checkbox" name="aceptaTerminos" required><span>He leído y acepto los <a href="/terminos/" target="_blank" rel="noopener noreferrer">términos de la solicitud</a>.</span></label><button type="submit" class="primary booking-send" id="send"><span class="booking-send__spinner" id="sendSpinner" aria-hidden="true" hidden></span><span id="sendLabel">Solicitar reserva</span></button><p class="error" id="sendError" role="status"></p></form><p id="demoNotice" class="fine" hidden>Vista de prueba: no se guardan ni se envían datos.</p>
@@ -46,6 +46,7 @@ function peruClock(now){
   const iso=m.year+'-'+m.month+'-'+m.day;
   return {iso,day:Date.parse(iso+'T00:00:00Z'),minute:+m.hour*60+(+m.minute)};
 }
+function carePrice(hours){return Math.min(hours,2)*15+Math.max(0,hours-2)*10;}
 function interpret(date,time,hours,now=new Date()){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||![1,2,3].includes(hours))return {error:'Revisa la fecha, la hora y la duración.'};
   const stamp=Date.parse(date+'T00:00:00Z'), today=peruClock(now);
@@ -54,8 +55,7 @@ function interpret(date,time,hours,now=new Date()){
   const rule=careSlots(date,day);
   if(!rule.some(([from,to])=>start>=(from??0)&&end<=to))return {error:'Horario restringido',restricted:true};
   if(stamp===today.day&&start<=today.minute)return {error:'Para hoy, elige una hora que aún no haya pasado.'};
-  const rate=stamp===today.day?15:10;
-  return {date,time,hours,end,rate,total:rate*hours};
+  return {date,time,hours,end,total:carePrice(hours)};
 }
 const ENDPOINT='https://script.google.com/macros/s/AKfycbyBteqSyMJiD8n-C7TvYqVfosBvq7ByGaQy1L0Xjh8RqhAssGgWpQLyTj61EtXx3O8/exec';
 const $=x=>document.getElementById(x),money=n=>'S/ '+n;
@@ -71,7 +71,7 @@ function restrictionCopy(d,day,time){
  const opening=slots[0]?.[0];
  return !slots.length?'No atendemos en la fecha elegida.':opening!=null&&time<hhmm(opening)?label+': puedes solicitar desde las '+fmt(opening):label+': puedes solicitar '+period(slots);
 }
-let date=peruClock(new Date()).iso,hours=1,requestId=null,selectionSignature='',reviewedRate=null;
+let date=peruClock(new Date()).iso,hours=1,requestId=null,selectionSignature='',reviewedTotal=null;
 function choices(parent, text, active, fn, cl){
  const b=document.createElement('button');b.type='button';b.className=cl;b.textContent=text;b.setAttribute('aria-pressed',active?'true':'false');b.onclick=fn;parent.append(b);return b;
 }
@@ -99,7 +99,7 @@ function render(){
   b.setAttribute('aria-label',full.format(t));const n=document.createElement('small');n.textContent=new Date(t).getUTCDate()+'/'+(new Date(t).getUTCMonth()+1);b.append(n);
  }
  $('lengths').replaceChildren();for(const h of [1,2,3])choices($('lengths'),h+' h',hours===h,()=>{hours=h;render();$('lengths').querySelector('[aria-pressed=true]').focus();},'hour');
- const rate=date===today.iso?15:10;$('tier').textContent=date===today.iso?'Para hoy · S/15 por hora':'Con anticipación · S/10 por hora';$('cost').textContent=money(rate*hours);
+ $('tier').textContent=hours>2?'2 horas × S/15 + 1 hora × S/10':hours===2?'2 horas × S/15':'1 hora × S/15';$('cost').textContent=money(carePrice(hours));
  const now=new Date(), time=$('time').value,q=time?interpret(date,time,hours,now):null;
  const weekday=new Date(stamp(date)).getUTCDay();
  const configured=careSlots(date,weekday);
@@ -137,7 +137,7 @@ $('go').onclick=()=>{
  const time=$('time').value,q=interpret(date,time,hours);
  if(q.error){render();return;}
  const [h,m]=time.split(':').map(Number);
- $('ticketDate').textContent=full.format(stamp(date));$('ticketStart').textContent=fmt(h*60+m);$('ticketEnd').textContent=fmt(q.end);$('ticketDuration').textContent=hours+(hours===1?' hora':' horas')+' de cuidado';$('ticketCost').textContent=money(q.total);reviewedRate=q.rate;
+ $('ticketDate').textContent=full.format(stamp(date));$('ticketStart').textContent=fmt(h*60+m);$('ticketEnd').textContent=fmt(q.end);$('ticketDuration').textContent=hours+(hours===1?' hora':' horas')+' de cuidado';$('ticketCost').textContent=money(q.total);reviewedTotal=q.total;
  $('contactCard').hidden=false;$('sendError').textContent='';page(true);
 };
 if(!ENDPOINT.startsWith('https://script.google.com/')) {
@@ -164,13 +164,13 @@ $('contact').onsubmit=e=>{
  if(!ENDPOINT.startsWith('https://script.google.com/')) {done(true);return;}
  const time=$('time').value,q=interpret(date,time,hours);
  if(q.error){$('sendError').textContent=q.error;return;}
- if(q.rate!==reviewedRate){$('sendError').textContent='El día cambió. Vuelve a elegir el horario para revisar el nuevo precio.';return;}
+ if(q.total!==reviewedTotal){$('sendError').textContent='Vuelve a revisar el total antes de enviar la solicitud.';return;}
  if(!/^(?:\+?51[\s-]*)?9(?:[\s-]*\d){8}$/.test($('phone').value.trim())){$('sendError').textContent='Escribe un celular peruano válido.';$('phone').focus();return;}
  const signature=[date,time,hours,$('adult').value,$('phone').value].join('|');
  if(signature!==selectionSignature){requestId=crypto.randomUUID();selectionSignature=signature;}
  const requestNonce=crypto.randomUUID(), target='nzFrame'+requestNonce.replaceAll('-',''), frame=document.createElement('iframe');frame.hidden=true;frame.name=target;frame.title='Respuesta de NZER';document.body.append(frame);
  const form=document.createElement('form');form.hidden=true;form.method='POST';form.action=ENDPOINT;form.target=target;
- const row={id:requestId,nonce:requestNonce,date,time,hours,adult:$('adult').value,phone:$('phone').value,website:$('contact').elements.website.value,origin:location.origin,expectedRate:reviewedRate};
+ const row={id:requestId,nonce:requestNonce,date,time,hours,adult:$('adult').value,phone:$('phone').value,website:$('contact').elements.website.value,origin:location.origin,expectedRate:15,expectedTotal:reviewedTotal};
  for(const [key,val] of Object.entries(row)){const input=document.createElement('input');input.name=key;input.value=val;form.append(input);}document.body.append(form);
  setSending(true);$('sendError').textContent='Enviando solicitud…';
  const close=()=>{clearTimeout(timer);window.removeEventListener('message',reply);frame.remove();form.remove();setSending(false);};
