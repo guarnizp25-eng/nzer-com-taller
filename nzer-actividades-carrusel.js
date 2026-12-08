@@ -126,4 +126,55 @@ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{
 },{threshold:[0,.57]}).observe(area);
 else inView=true;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop(false);else play();});
+/* A single alignment near the videos, without snapping the rest of the page. */
+{
+ const header=document.querySelector('.nz-shared-header');
+ let timer=0,lastInput=-Infinity,hasScrolled=false,centered=false,touchScroll=null;
+ function view(){
+  const height=window.innerHeight;
+  const top=Math.max(0,Math.min(height*.30,header?.getBoundingClientRect().bottom||0));
+  const rect=area.getBoundingClientRect(),usable=height-top;
+  return {usable,delta:(rect.top+rect.bottom-top-height)/2};
+ }
+ function settle(){
+  clearTimeout(timer);
+  if(touchScroll||!hasScrolled||centered)return;
+  timer=setTimeout(()=>{
+   if(touchScroll||centered||document.hidden||(window.visualViewport?.scale||1)>1.02)return;
+   const {usable,delta}=view();
+   if(Math.abs(delta)>Math.min(220,usable*.29))return;
+   centered=true;hasScrolled=false;
+   if(Math.abs(delta)>7)window.scrollBy({top:Math.round(delta),behavior:reducedMotion.matches?'instant':'smooth'});
+  },180);
+ }
+ window.addEventListener('wheel',event=>{
+  if(event.ctrlKey||Math.abs(event.deltaY)<=Math.abs(event.deltaX))return;
+  lastInput=performance.now();clearTimeout(timer);
+ },{passive:true});
+ window.addEventListener('touchstart',event=>{
+  if(event.touches.length!==1){hasScrolled=false;lastInput=-Infinity;return;}
+  const t=event.touches[0];
+  touchScroll={x:t.clientX,y:t.clientY,vertical:null};
+  hasScrolled=false;clearTimeout(timer);
+ },{passive:true});
+ window.addEventListener('touchmove',event=>{
+  if(!touchScroll||event.touches.length!==1)return;
+  const t=event.touches[0],x=Math.abs(t.clientX-touchScroll.x),y=Math.abs(t.clientY-touchScroll.y);
+  if(touchScroll.vertical===null&&Math.max(x,y)>7)touchScroll.vertical=y>x;
+  if(touchScroll.vertical)lastInput=performance.now();
+ },{passive:true});
+ window.addEventListener('touchend',event=>{
+  if(event.touches.length)return;
+  const vertical=touchScroll?.vertical;touchScroll=null;
+  if(vertical){lastInput=performance.now();settle();}
+ },{passive:true});
+ window.addEventListener('touchcancel',()=>{touchScroll=null;hasScrolled=false;lastInput=-Infinity;clearTimeout(timer);},{passive:true});
+ window.addEventListener('scroll',()=>{
+  const {delta,usable}=view();
+  if(Math.abs(delta)>Math.max(390,usable*.78))centered=false;
+  if(centered||performance.now()-lastInput>1700)return;
+  hasScrolled=true;settle();
+ },{passive:true});
+}
+
 })();
