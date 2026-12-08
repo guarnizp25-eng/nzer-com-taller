@@ -220,7 +220,7 @@ function readChoice(d,t,h,allowOutside,now=new Date()){
 const wiz=$('bookingWizard');
 const homeHours=$('lengths');
 let date=peruClock(new Date()).iso,hours=2,view='home',previous='home',opener=null;
-let pick=null,expanded=false,sending=false,selectionSignature='',requestId=null;
+let pick=null,suggestedShown='',expanded=false,sending=false,selectionSignature='',requestId=null;
 function choice(where,label,selected,onClick,css=''){
  const b=document.createElement('button');b.type='button';b.className=css;b.textContent=label;if(selected!==null)b.setAttribute('aria-pressed',String(selected));b.onclick=onClick;where.append(b);return b;
 }
@@ -234,11 +234,13 @@ function markDays(){
 }
 function renderHome(){
  markDays();
- const options=suggested(date,hours), t=options[0];
+ const options=suggested(date,hours), now=peruClock(new Date());
+ const t=options.find(t=>date!==now.iso||minute(t)>=now.minute+15);
+ suggestedShown=t||'';
  $('slotLabel').textContent=t?'Horario sugerido':'Sin horarios sugeridos';
  $('slotTime').textContent=t?rangeLabel(minute(t),minute(t)+hours*60):'Prueba otro día';
  $('slotPrice').textContent=money(carePrice(hours));
- $('takeSlot').hidden=!t;$('noSuggested').hidden=!!t;$('alternatives').hidden=options.length<2;
+ $('takeSlot').hidden=!t;$('noSuggested').hidden=!!t;$('alternatives').hidden=!options.some(x=>x!==suggestedShown);
  $('tier').textContent='Tarifa por '+durationLabel(hours);$('cost').textContent=money(carePrice(hours));
  homeHours.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(durations[i]===hours)));
 }
@@ -264,7 +266,7 @@ function panel(name){
  $('wizBody').scrollTop=0;$('wizTitle').focus({preventScroll:true});
 }
 function renderSlots(){
- const options=suggested(date,hours).slice(1);
+ const options=suggested(date,hours).filter(x=>x!==suggestedShown);
  $('suggestions').replaceChildren();
  for(const t of (expanded?options:options.slice(0,3))){
   choice($('suggestions'),rangeLabel(minute(t),minute(t)+hours*60),null,()=>review(t,false,'slots'),'hour');
@@ -293,7 +295,7 @@ $('dayTomorrow').onclick=()=>chooseDay(new Date(peruClock(new Date()).day+DAY).t
 $('dayOther').onclick=()=>{const p=$('datePanel');p.hidden=!p.hidden;$('dayOther').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)$('calendar').focus();};
 $('calendar').onchange=()=>chooseDay($('calendar').value);
 for(const h of durations)choice(homeHours,durationLabel(h),h===hours,()=>{hours=h;pick=null;renderHome();});
-$('takeSlot').onclick=()=>{const t=suggested(date,hours)[0];if(t)review(t,false,'home');else renderHome();};
+$('takeSlot').onclick=()=>{const t=suggestedShown;if(t)review(t,false,'home');else renderHome();};
 $('alternatives').onclick=()=>{expanded=false;panel('slots');};
 $('moreTimes').onclick=()=>{expanded=true;renderSlots();$('suggestions').querySelectorAll('button')[3]?.focus();};
 $('customHour').onclick=()=>{$('time').value='';panel('time');};$('clockFromList').onclick=$('customHour').onclick;
