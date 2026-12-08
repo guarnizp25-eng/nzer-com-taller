@@ -12,51 +12,52 @@ const tiktokOrigin='https://www.tiktok.com';
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let inView=false,dismissed=false,wantsSound=true;
 const audio=$('sound');
-function speakLabel(){audio.textContent=wantsSound?'Silenciar videos':'Activar sonido';audio.hidden=!frame;}
+function speakLabel(){const audible=wantsSound&&!frame?.fallback&&frame?.muted!==true;audio.textContent=audible?'Silenciar videos':'Activar sonido';audio.hidden=!frame;}
 function send(player,type){player.video.contentWindow?.postMessage({type,'x-tiktok-player':true},tiktokOrigin);}
 function stop(focus){if(!frame)return;const old=frame;frame=null;clearTimeout(old.retry);old.wrap.remove();old.button.hidden=false;speakLabel();if(focus)old.button.focus({preventScroll:true});}
 function canAutoplay(){return inView&&!document.hidden&&!dismissed&&!reducedMotion.matches;}
 function retryQuiet(player){clearTimeout(player.retry);player.retry=setTimeout(()=>{
  if(frame!==player||player.playing||!player.pending||!wantsSound)return;
- player.fallback=true;send(player,'mute');send(player,'play');audio.textContent='Activar sonido';
+ player.fallback=true;send(player,'mute');send(player,'play');speakLabel();
 },1400);}
 function play(manual=false){
  if(frame||document.hidden||(!manual&&!canAutoplay()))return;
  const p=cards[index],wrap=document.createElement('div'),video=document.createElement('iframe'),close=document.createElement('button'),gesture=document.createElement('div');
  wrap.className='nztt-player';video.title='TikTok: '+shows[index].title;video.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';video.allowFullscreen=true;
- video.src=tiktokOrigin+'/player/v1/'+shows[index].id+'?autoplay='+(wantsSound?'1':'0')+'&description=0&music_info=0&rel=1&controls=1&loop=1';
+ video.src=tiktokOrigin+'/player/v1/'+shows[index].id+'?autoplay='+(wantsSound?'1':'0')+'&muted='+(wantsSound?'0':'1')+'&description=0&music_info=0&rel=1&controls=1&loop=1';
  close.type='button';close.className='nztt-closePlayer';close.textContent='×';close.setAttribute('aria-label','Cerrar video y volver a la vista previa');close.onclick=()=>{dismissed=true;stop(true);};
  gesture.className='nztt-player-gesture';gesture.setAttribute('aria-hidden','true');gesture.onclick=()=>{
   if(!frame||frame.video!==video||performance.now()<skipUntil)return;
   if(frame.playing){frame.pending=false;send(frame,'pause');}
   else{frame.pending=true;send(frame,'play');}
  };
- const player={wrap,button:p.button,video,retry:null,playing:false,pending:true,fallback:false};
+ const player={wrap,button:p.button,video,retry:null,playing:false,pending:true,fallback:false,muted:null};
  frame=player;wrap.append(video,gesture,close);p.item.append(wrap);
  if(p.button===document.activeElement)close.focus({preventScroll:true});
  p.button.hidden=true;speakLabel();
 }
 function pickSound(enabled){
  wantsSound=enabled;if(!frame){speakLabel();return;}
- const p=frame;p.fallback=false;
+ const p=frame;p.fallback=false;p.muted=null;
  if(enabled){p.pending=true;send(p,'unMute');send(p,'play');retryQuiet(p);}
  else{clearTimeout(p.retry);send(p,'mute');}
  speakLabel();
 }
-audio.onclick=()=>pickSound(!wantsSound||Boolean(frame?.fallback));
+audio.onclick=()=>pickSound(!wantsSound||Boolean(frame?.fallback||frame?.muted));
 window.addEventListener('message',event=>{
  const p=frame,m=event.data;
  if(!p||event.origin!==tiktokOrigin||event.source!==p.video.contentWindow||!m||m['x-tiktok-player']!==true)return;
  if(m.type==='onPlayerReady'){
-  if(!wantsSound)send(p,'mute');
+  send(p,wantsSound?'unMute':'mute');
   send(p,'play');
   if(wantsSound)retryQuiet(p);
  }else if(m.type==='onStateChange'){
   if(m.value===1){p.playing=true;p.pending=false;clearTimeout(p.retry);}
   else if(m.value===2||m.value===0){p.playing=false;}
  }else if(m.type==='onMute'){
-  if(m.value===false)p.fallback=false;
-  if(wantsSound)audio.textContent=m.value?'Activar sonido':'Silenciar videos';
+  p.muted=Boolean(m.value);
+  if(!p.muted)p.fallback=false;
+  speakLabel();
  }
 });
 function select(n){const prior=index,target=wrap(n);if(prior!==target){stop(false);dismissed=false;}index=target;
