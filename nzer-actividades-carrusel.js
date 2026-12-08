@@ -6,14 +6,38 @@ const cards=shows.map((clip,n)=>{const item=document.createElement('article');it
 const source=i=>'https://www.tiktok.com/@nzer.kids/video/'+shows[i].id;
 function layout(delta=0){cards.forEach(({item},i)=>{const off=i-index+delta,dist=Math.abs(off);item.style.setProperty('--pos',off.toFixed(3));item.style.setProperty('--scale',Math.max(.34,1-.145*dist).toFixed(3));item.style.setProperty('--tone',Math.max(0,1-.116*dist).toFixed(3));item.style.setProperty('--drop',Math.min(48,dist*7)+'px');item.style.zIndex=String(100-Math.round(dist*10));});}
 function stop(focus){if(!frame)return;frame.wrap.remove();frame.button.hidden=false;if(focus)frame.button.focus({preventScroll:true});frame=null;}
-function play(){if(frame)return;const p=cards[index];p.button.hidden=true;const wrap=document.createElement('div'),video=document.createElement('iframe'),close=document.createElement('button');wrap.className='nztt-player';video.title='TikTok: '+shows[index].title;video.src='https://www.tiktok.com/player/v1/'+shows[index].id+'?autoplay=1&description=0&music_info=0&rel=1&controls=1';video.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';video.allowFullscreen=true;close.type='button';close.className='nztt-closePlayer';close.textContent='×';close.setAttribute('aria-label','Cerrar video y volver a la vista previa');close.onclick=()=>stop(true);wrap.append(video,close);p.item.append(wrap);frame={wrap,button:p.button};close.focus({preventScroll:true});}
+function play(){if(frame)return;const p=cards[index];p.button.hidden=true;const wrap=document.createElement('div'),video=document.createElement('iframe'),close=document.createElement('button');wrap.className='nztt-player';video.title='TikTok: '+shows[index].title;video.src='https://www.tiktok.com/player/v1/'+shows[index].id+'?autoplay=1&description=0&music_info=0&rel=1&controls=1';video.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';video.allowFullscreen=true;close.type='button';close.className='nztt-closePlayer';close.textContent='×';close.setAttribute('aria-label','Cerrar video y volver a la vista previa');close.onclick=()=>stop(true);const edgeLeft=document.createElement('span'),edgeRight=document.createElement('span');edgeLeft.className='nztt-touch-edge nztt-touch-edge-left';edgeRight.className='nztt-touch-edge nztt-touch-edge-right';edgeLeft.setAttribute('aria-hidden','true');edgeRight.setAttribute('aria-hidden','true');wrap.append(video,edgeLeft,edgeRight,close);p.item.append(wrap);frame={wrap,button:p.button};close.focus({preventScroll:true});}
 function select(n){const prior=index;const target=Math.max(0,Math.min(shows.length-1,n));if(prior!==target)stop(false);index=target;
  cards.forEach(({item,button},i)=>{const sel=i===index;item.toggleAttribute('data-current',sel);button.tabIndex=sel?0:-1;button.setAttribute('aria-label',(sel?'Reproducir ':'Centrar ')+shows[i].title);});
  $('category').textContent=shows[index].category;$('videoTitle').textContent=shows[index].title;$('count').textContent=(index+1)+' de '+shows.length;$('original').href=source(index);$('prev').disabled=index===0;$('next').disabled=index===shows.length-1;
  layout();}
 $('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1);
 area.addEventListener('keydown',e=>{if(e.key==='Escape'&&frame){stop(true);return;}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1));cards[index].button.focus({preventScroll:true});}});
-area.addEventListener('pointerdown',e=>{if(frame||!e.isPrimary||e.button!==0)return;start={id:e.pointerId,x:e.clientX,y:e.clientY};moved=false;});
+let touch=null;
+area.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1){finishTouch(e,true);return;}
+ const t=e.touches[0];touch={id:t.identifier,x:t.clientX,y:t.clientY,mode:null};
+},{passive:true});
+area.addEventListener('touchmove',e=>{
+ if(!touch||e.touches.length!==1)return;
+ const t=e.touches[0];if(t.identifier!==touch.id)return;
+ const dx=t.clientX-touch.x,dy=t.clientY-touch.y;
+ if(!touch.mode&&Math.max(Math.abs(dx),Math.abs(dy))>8)touch.mode=Math.abs(dx)>Math.abs(dy)*1.16?'x':'y';
+ if(touch.mode!=='x')return;
+ if(e.cancelable)e.preventDefault();area.classList.add('nztt-dragging');
+ layout(Math.max(-.97,Math.min(.97,dx/Math.max(54,area.getBoundingClientRect().width*.13))));
+},{passive:false});
+function finishTouch(e,cancel=false){
+ if(!touch)return;const saved=touch;touch=null;
+ if(saved.mode!=='x')return;
+ area.classList.remove('nztt-dragging');skipUntil=performance.now()+320;
+ const t=Array.from(e.changedTouches||[]).find(t=>t.identifier===saved.id);
+ const dx=t?t.clientX-saved.x:0;
+ if(!cancel&&Math.abs(dx)>=32)select(index+(dx<0?1:-1));else layout();
+}
+area.addEventListener('touchend',finishTouch,{passive:true});
+area.addEventListener('touchcancel',e=>finishTouch(e,true),{passive:true});
+area.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||frame||!e.isPrimary||e.button!==0)return;start={id:e.pointerId,x:e.clientX,y:e.clientY};moved=false;});
 area.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start.id)return;let dx=e.clientX-start.x,dy=e.clientY-start.y;if(!moved&&(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.25))return;if(!moved){moved=true;area.classList.add('nztt-dragging');area.setPointerCapture(e.pointerId);}const a=area.getBoundingClientRect().width;layout(Math.max(-.9,Math.min(.9,dx/Math.max(57,a*.13))));});
 function end(e,cancel=false){if(!start||e.pointerId!==start.id)return;const dx=e.clientX-start.x;start=null;area.classList.remove('nztt-dragging');if(moved){skipUntil=performance.now()+250;if(!cancel&&Math.abs(dx)>39)select(index+(dx<0?1:-1));else layout();}moved=false;}
 area.addEventListener('pointerup',e=>end(e));area.addEventListener('pointercancel',e=>end(e,true));area.addEventListener('dragstart',e=>e.preventDefault());select(5);
