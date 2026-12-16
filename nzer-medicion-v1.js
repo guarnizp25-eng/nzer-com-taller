@@ -34,7 +34,7 @@ function pick(value){
 function notice(){
  if(document.getElementById('nz-measure-notice'))return;
  const box=document.createElement('section');box.id='nz-measure-notice';box.className='nz-measure-notice';box.setAttribute('aria-label','Preferencias de medición');
- const copy=document.createElement('p');copy.textContent='¿Nos ayudas a mejorar esta web? Si aceptas, usamos Google Analytics para medir visitas, reproducciones y clics, sin leer lo que escribes en los formularios. ';
+ const copy=document.createElement('p');copy.textContent='Usamos cookies opcionales de Google Analytics para medir visitas, reproducciones y clics. ';
  const link=document.createElement('a');link.href='/privacidad/#cookies';link.textContent='Privacidad';copy.append(link);box.append(copy);
  const actions=document.createElement('div');actions.className='nz-measure-actions';
  for(const [label,value] of [['Aceptar','yes'],['Rechazar','no']]){
