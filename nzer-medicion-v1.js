@@ -34,13 +34,17 @@ function pick(value){
 function notice(){
  if(document.getElementById('nz-measure-notice'))return;
  const box=document.createElement('section');box.id='nz-measure-notice';box.className='nz-measure-notice';box.setAttribute('aria-label','Preferencias de medición');
+ const inner=document.createElement('div');inner.className='nz-measure-inner';
+ const title=document.createElement('h2');title.textContent='NZER y las cookies';inner.append(title);
  const copy=document.createElement('p');copy.textContent='Usamos cookies opcionales de Google Analytics para medir visitas, reproducciones y clics. ';
- const link=document.createElement('a');link.href='/privacidad/#cookies';link.textContent='Privacidad';copy.append(link);box.append(copy);
+ const privacy=document.createElement('a');privacy.href='/privacidad/';privacy.textContent='Política de privacidad';
+ const cookies=document.createElement('a');cookies.href='/privacidad/#cookies';cookies.textContent='Política de cookies';
+ copy.append(privacy,' y ',cookies,'.');inner.append(copy);
  const actions=document.createElement('div');actions.className='nz-measure-actions';
  for(const [label,value] of [['Aceptar','yes'],['Rechazar','no']]){
-  const button=document.createElement('button');button.type='button';button.textContent=label;button.addEventListener('click',()=>pick(value));actions.append(button);
+  const button=document.createElement('button');button.type='button';button.textContent=label;button.className='nz-measure-'+(value==='yes'?'accept':'reject');button.addEventListener('click',()=>pick(value));actions.append(button);
  }
- box.append(actions);document.body.append(box);
+ inner.append(actions);box.append(inner);document.body.append(box);
 }
 document.querySelector('[data-nz-medicion-preferencias]')?.addEventListener('click',notice);
 document.addEventListener('click',e=>{
