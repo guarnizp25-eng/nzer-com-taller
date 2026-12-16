@@ -8,6 +8,7 @@
  function open(title,fields,closing){
   const link=document.createElement('a');
   link.href=build(title,fields,closing);
+  if(title==='CONSULTA DE ADMISIÓN')link.setAttribute('data-nz-admision-handoff','');
   link.rel='noreferrer noopener';link.referrerPolicy='no-referrer';
   document.body.append(link);link.click();link.remove();
  }
@@ -28,6 +29,7 @@
     if(job){
      open('POSTULACIÓN',[['Puesto',data.role],['Nombres y apellidos',data.name],['Celular',data.phone],['Correo',data.email],['Disponibilidad',data.availability],['Experiencia',data.detail]],'Gracias por revisar mi postulación.');
     }else{
+     document.dispatchEvent(new Event('nzer:admision-ficha-preparada'));
      open('CONSULTA DE ADMISIÓN',[['Programa','Desarrollo Infantil'],['Apoderado',data.name],['Celular',data.phone],['Correo',data.email],['Edad del peque',data.detail]],'Quisiera consultar por una vacante y conocer los próximos pasos.');
     }
     status.textContent='Ficha preparada. Toca Enviar dentro de WhatsApp.';
