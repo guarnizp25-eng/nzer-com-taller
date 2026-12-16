@@ -37,7 +37,7 @@ function notice(){
  const copy=document.createElement('p');copy.textContent='¿Nos ayudas a mejorar esta web? Si aceptas, usamos Google Analytics para medir visitas, reproducciones y clics, sin leer lo que escribes en los formularios. ';
  const link=document.createElement('a');link.href='/privacidad/#cookies';link.textContent='Privacidad';copy.append(link);box.append(copy);
  const actions=document.createElement('div');actions.className='nz-measure-actions';
- for(const [label,value] of [['Aceptar medición','yes'],['Rechazar','no']]){
+ for(const [label,value] of [['Aceptar','yes'],['Rechazar','no']]){
   const button=document.createElement('button');button.type='button';button.textContent=label;button.addEventListener('click',()=>pick(value));actions.append(button);
  }
  box.append(actions);document.body.append(box);
