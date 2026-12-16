@@ -21,16 +21,19 @@ body:not(:has(#nzer-intro:not([hidden]))) .nz-shared-festive-track{animation:nz-
 @keyframes nz-shared-slide{0%,17%{transform:translateX(0)}25%,42%{transform:translateX(-100%)}50%,67%{transform:translateX(-200%)}75%,92%{transform:translateX(-300%)}100%{transform:translateX(-400%)}}
 @media(hover:hover) and (pointer:fine){.nz-shared-header:hover .nz-shared-festive-track{animation-play-state:paused}}
 .nz-shared-header:has(:focus-visible) .nz-shared-festive-track{animation-play-state:paused}
-.nz-shared-menu{position:relative;justify-self:end;margin:0}
+.nz-shared-header .nz-shared-row,.nz-shared-header .nz-shared-menu{position:static}
+.nz-shared-menu{justify-self:end;margin:0}
 .nz-shared-menu>summary{min-width:44px;min-height:44px;padding:0;border:0;border-radius:10px;cursor:pointer;list-style:none;display:grid;place-items:center;color:#2b5039;background:#edf4ea}
 .nz-shared-menu>summary::-webkit-details-marker{display:none}
 .nz-shared-menu>summary .nz-shared-menu-close,.nz-shared-menu[open]>summary .nz-shared-menu-open{display:none}
 .nz-shared-menu[open]>summary .nz-shared-menu-close{display:block}
 .nz-shared-menu:not([open])>nav{display:none}
-.nz-shared-menu[open]>nav{box-sizing:border-box;position:absolute;inset:calc(100% + 7px) 0 auto auto;display:grid;gap:1px;width:min(280px,calc(100vw - 24px));max-height:min(62vh,435px);overflow:auto;overscroll-behavior:contain;margin:0;padding:7px;background:#fff;border:1px solid #dce6db;border-radius:14px;box-shadow:0 14px 34px #23432a29;z-index:1}
-.nz-shared-menu>nav a{box-sizing:border-box;display:flex;align-items:center;min-height:43px;padding:6px 12px;margin:0;border:0;border-radius:7px;font-weight:800;line-height:1.2;color:#254633;text-decoration:none}
+.nz-shared-menu[open]>nav{box-sizing:border-box;position:absolute;inset:100% 0 auto;display:grid;justify-items:center;gap:2px;width:100%;max-height:calc(100vh - 82px);max-height:calc(100dvh - 82px);overflow:auto;overscroll-behavior:contain;margin:0;padding:10px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));background:#fff;border:0;border-bottom:1px solid #dce6db;border-radius:0;box-shadow:0 14px 28px #23432a24;z-index:1;animation:nz-shared-menu-reveal .18s ease-out both}
+@keyframes nz-shared-menu-reveal{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.nz-shared-menu[open]>nav{animation:none}}
+.nz-shared-menu>nav a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:min(100%,36rem);padding:8px 14px;margin:0;border:0;border-radius:8px;font-size:clamp(1rem,2.4vw,1.16rem);font-weight:800;line-height:1.22;text-align:center;color:#254633;text-decoration:none}
 .nz-shared-menu>nav a:hover,.nz-shared-menu>nav a[aria-current="page"]{background:#edf4ea}
-.nz-shared-menu>nav .nz-shared-menu-visit{justify-content:space-between;background:#deebd7;margin-top:4px}
+.nz-shared-menu>nav .nz-shared-menu-visit{justify-content:center;background:#deebd7;margin-top:4px}
 .nz-shared-header :is(summary,a):focus-visible,.nz-desktop-quick a:focus-visible{outline:2px solid #315d41;outline-offset:2px}
 .nz-shared-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html:has(.nz-shared-header){scroll-padding-top:88px}
