@@ -41,7 +41,7 @@ function notice(){
  const cookies=document.createElement('a');cookies.href='/privacidad/#cookies';cookies.textContent='Política de cookies';
  copy.append(privacy,' y ',cookies,'.');inner.append(copy);
  const actions=document.createElement('div');actions.className='nz-measure-actions';
- for(const [label,value] of [['Aceptar','yes'],['Rechazar','no']]){
+ for(const [label,value] of [['Rechazar','no'],['Aceptar','yes']]){
   const button=document.createElement('button');button.type='button';button.textContent=label;button.className='nz-measure-'+(value==='yes'?'accept':'reject');button.addEventListener('click',()=>pick(value));actions.append(button);
  }
  inner.append(actions);box.append(inner);document.body.append(box);
