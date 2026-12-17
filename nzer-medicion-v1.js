@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const id='G-HQRCY5ECP0',key='nzer_medicion_v1';
-const pages=new Set(['/','/nosotros/','/propuesta/','/videos/','/blog/','/admision/','/psico/','/guarderia-expres/','/guarderia-por-horas/','/trabaja-con-nosotros/','/privacidad/','/terminos/']);
+const pages=new Set(['/','/nosotros/','/propuesta/','/videos/','/blog/','/admision/','/psico/','/guarderia-expres/','/guarderia-por-horas/','/trabaja-con-nosotros/','/privacidad/','/terminos/','/consultas/']);
 const route=location.pathname.replace(/index\.html$/,'');
 if(location.origin!=='https://nzerkids.com'||!pages.has(route))return;
 const page='https://nzerkids.com'+route;
