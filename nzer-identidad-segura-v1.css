@@ -17,3 +17,15 @@ body main :is(.nzer-circulo,.nzer-espacios-lista a){box-shadow:0 .35rem 1rem #20
 @media(prefers-reduced-motion:no-preference){main :is(.hero,.nz-legal-hero,#care-2027,.nzer-confianza-copy,.nzer-circulos header),main section.view:not([hidden]){animation:nz-arrive .6s cubic-bezier(.22,.75,.23,1) both}dialog[open] :is(.nzer-ingreso-card,.care-form-top){animation:nz-arrive .4s ease-out both}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){main :is(.pill,.primary):hover:not(:disabled){translate:0 -2px}}
 @media(max-width:600px){.nz-ai-label{font-size:.68rem}}
+
+/* NZER | Capa editorial común, solo presentacional */
+:root{--nz-future-ink:#193d2e;--nz-future-line:#527c6240;--nz-future-halo:#b8d0ac69;--nz-future-shadow:0 16px 38px #224b3021}
+body main{background-image:radial-gradient(ellipse at 100% 2%,#bdd5b541,transparent 42%),radial-gradient(ellipse at 3% 19%,#f3d2a038,transparent 36%);background-repeat:no-repeat}
+body main :is(.ed-hero,.ed-card,.hero-editorial,.subpage-heading,.nzer-confianza,.nz-legal-hero,.psico-entry,.nz-adm-film,.nz-care-video,.video-showcase .section-head,.nz-year){border:1px solid var(--nz-future-line);box-shadow:var(--nz-future-shadow),inset 0 1px 0 #ffffffc0}
+body main :is(.ed-hero,.nz-legal-hero,.subpage-heading,.psico-entry){background-image:radial-gradient(ellipse at 94% 0,var(--nz-future-halo),transparent 51%),linear-gradient(128deg,#fffdf5,#edf3e8 68%,#fff2df);border-radius:clamp(17px,3vw,30px)}
+body main :is(.ed-hero,.subpage-heading,.hero-editorial,.nz-legal-hero,.video-showcase) h1{color:var(--nz-future-ink);text-wrap:balance}
+body main .ed-card{background-image:linear-gradient(148deg,#fffdf5,#edf4e9 150%)}
+body main .ed-blog .ed-card:first-child{background-image:radial-gradient(ellipse at 100% 0,#cfe3c8,transparent 65%)}
+body main :is(.ed-photo,.photo-lead img){box-shadow:0 10px 24px #163c2924}
+body main .nz-year-unit{box-shadow:inset 0 1px #fff,0 4px 11px #1c442218}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){body main :is(.ed-cta,.ed-index a){transition:box-shadow .18s ease}body main :is(.ed-cta,.ed-index a):hover{box-shadow:0 5px 13px #1d4d3336}}
